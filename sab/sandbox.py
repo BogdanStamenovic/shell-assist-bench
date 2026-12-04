@@ -93,6 +93,7 @@ def _bwrap_argv(fx: Fixture, outdir: Path) -> list[str]:
          "--ro-bind", str(b / "etc/machine-id"), "/etc/machine-id",
          "--ro-bind", "/etc/ld.so.cache", "/etc/ld.so.cache",
          "--ro-bind", "/etc/pacman.conf", "/etc/pacman.conf",
+         "--ro-bind", "/etc/man_db.conf", "/etc/man_db.conf",
          "--ro-bind-try", "/etc/pacman.d", "/etc/pacman.d",
          "--ro-bind", "/var/lib/pacman", "/var/lib/pacman",
          "--ro-bind", str(b / "journal"), "/var/log/journal",
