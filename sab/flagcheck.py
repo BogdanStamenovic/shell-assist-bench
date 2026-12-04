@@ -31,6 +31,9 @@ NO_ABBREV = {"rsync", "git", "git-log", "git-show", "git-rev-list", "git-diff", 
              "git-shortlog", "git-format-patch"}
 GIT_REV_FAMILY = ("git-log", "git-show", "git-rev-list", "git-diff", "git-whatchanged", "git-shortlog")
 FIND_GLOBAL = re.compile(r"-[HLP]|-O\d?|-D")
+# Options the binaries accept but their docs no longer mention. Only add entries that were
+# confirmed by executing the tool (see validate_flagcheck / the filter's reject audit).
+UNDOCUMENTED = {"systemctl": ["--no-legend"], "journalctl": ["--no-legend"]}
 WRAPPERS = {"sudo", "env", "nice", "nohup", "timeout", "time", "command", "exec", "stdbuf", "ionice", "doas"}
 NOSPLIT_NUM = re.compile(r"^[-+]\d")          # -7, +30, -2048k, -1: values, not flags
 ALIAS_RE = re.compile(r"^(--?[A-Za-z0-9?][\w?-]*)(\[=?[^\]]*\]|=\S*|\[\S*\]| <[^>]+>| [A-Za-z_]\S*)?")
@@ -201,8 +204,16 @@ def inventory(key: str) -> Inv | None:
         _INV[key] = None
         return None
     inv = Inv(summary=_summary(raw["man"]))
-    _add_text(inv, raw["man"])
+    _add_text(inv, raw["man"], prose_longs=not key.startswith("git"))
     _add_text(inv, raw["help"], prose_longs=True)
+    for extra in UNDOCUMENTED.get(key, []):
+        inv.opts.setdefault(extra, Opt("none", ""))
+    if key.startswith("git-"):
+        # options that only appear in the SYNOPSIS (git diff --cached, --no-index)
+        syn = re.search(r"^SYNOPSIS\s*\n(.*?)^DESCRIPTION", raw["man"], re.M | re.S)
+        if syn:
+            for m in re.finditer(r"(?<![\w-])(--?[a-z][\w-]*)", syn.group(1)):
+                inv.opts.setdefault(m.group(1), Opt("none", ""))
     if key == "find":
         inv.style = "find"
         for op in ["-a", "-o", "-not", "-and", "-or", "-print", "-print0", "-prune", "-delete", "-quit", "-true", "-false"]:
@@ -421,6 +432,11 @@ def _check_argv(argv, issues, used, tools, depth=0):
         if not args or not args[0].startswith("-"):
             issues.append(Issue("pacman", " ".join(args[:1]), "pacman: no operation given (-Q, -S, ...)"))
             return
+        k = 0
+        while k < len(args) and not re.fullmatch(r"-[A-Z][A-Za-z]*|--(query|sync|remove|upgrade|database|files|deptest|version|help)", args[k]):
+            k += 1
+        if k < len(args):
+            args = [args[k]] + args[:k] + args[k + 1:]
         first = args[0]
         if first.startswith("--"):
             op_map = {"--query": "Q", "--sync": "S", "--remove": "R", "--upgrade": "U", "--database": "D",

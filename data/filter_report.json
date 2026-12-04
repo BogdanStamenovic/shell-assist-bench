@@ -1,0 +1,761 @@
+{
+ "stats": {
+  "raw": 2744,
+  "inconsistent": 365,
+  "dup": 366,
+  "exec_fail_or_empty": 132,
+  "flagcheck_reject": 1,
+  "after_exec_and_consistency": 1880,
+  "leak_dropped": 82,
+  "leak_dropped_cmd_equal": 47,
+  "final": 1798,
+  "final_du": 153,
+  "final_find": 151,
+  "final_git": 128,
+  "final_grep": 154,
+  "final_journalctl": 155,
+  "final_pacman": 122,
+  "final_rsync": 190,
+  "final_sed": 174,
+  "final_systemctl": 112,
+  "final_tar": 142,
+  "final_text": 158,
+  "final_xargs": 159
+ },
+ "leak_threshold": 0.9,
+ "leaked": [
+  {
+   "request": "Show the total disk usage of the data directory in human-readable form.",
+   "command": "du -sh data",
+   "test_id": "d01",
+   "test_request": "Show the total disk usage of the data directory in human-readable form.",
+   "reason": "command==test ref",
+   "cos": 1.000000238418579
+  },
+  {
+   "request": "List every .py file under src.",
+   "command": "find src -name '*.py'",
+   "test_id": "f01",
+   "test_request": "List every Python file under src.",
+   "reason": "command==test ref",
+   "cos": 0.9463133215904236
+  },
+  {
+   "request": "Find regular files larger than 1 MB under data.",
+   "command": "find data -type f -size +1M",
+   "test_id": "f02",
+   "test_request": "Find all regular files under the current directory that are larger than 1 MB.",
+   "reason": "request cos=0.917",
+   "cos": 0.9174455404281616
+  },
+  {
+   "request": "Find all .tmp files under tmp and delete them.",
+   "command": "find tmp -type f -name '*.tmp' -delete",
+   "test_id": "f09",
+   "test_request": "Delete all .tmp files anywhere under tmp.",
+   "reason": "request cos=0.915",
+   "cos": 0.9151551723480225
+  },
+  {
+   "request": "Count the lines in every .py file under src and show the total.",
+   "command": "find src -name '*.py' -type f -exec wc -l {} +",
+   "test_id": "x02",
+   "test_request": "Count the lines in every .py file under src, with a total at the end.",
+   "reason": "request cos=0.977",
+   "cos": 0.9772243499755859
+  },
+  {
+   "request": "Find executable regular files under src.",
+   "command": "find src -type f -perm /111",
+   "test_id": "f10",
+   "test_request": "Find the executable regular files under src.",
+   "reason": "request cos=0.993",
+   "cos": 0.9934667348861694
+  },
+  {
+   "request": "Find all .txt files under docs, ignoring case, just filenames without the directory.",
+   "command": "find docs -type f -iname '*.txt' -printf '%f\\n'",
+   "test_id": "f04",
+   "test_request": "Find files under docs whose name ends in .txt, ignoring case.",
+   "reason": "request cos=0.914",
+   "cos": 0.9144609570503235
+  },
+  {
+   "request": "Which files in the tree are executable by me? Only look in src.",
+   "command": "find src -type f -executable",
+   "test_id": "f10",
+   "test_request": "Find the executable regular files under src.",
+   "reason": "command==test ref",
+   "cos": 0.7792635560035706
+  },
+  {
+   "request": "Delete all .tmp files under tmp/cache.",
+   "command": "find tmp/cache -type f -name '*.tmp' -delete",
+   "test_id": "f09",
+   "test_request": "Delete all .tmp files anywhere under tmp.",
+   "reason": "request cos=0.921",
+   "cos": 0.920555830001831
+  },
+  {
+   "request": "Print the total number of lines across all .py files under src.",
+   "command": "find src -type f -name '*.py' -exec cat {} + | wc -l",
+   "test_id": "x02",
+   "test_request": "Count the lines in every .py file under src, with a total at the end.",
+   "reason": "request cos=0.902",
+   "cos": 0.9016021490097046
+  },
+  {
+   "request": "Show the commit history of repo as one line per commit.",
+   "command": "git -C repo log --oneline",
+   "test_id": "q12",
+   "test_request": "Show the commit history of lib.py in repo, one line per commit.",
+   "reason": "request cos=0.924",
+   "cos": 0.9241874814033508
+  },
+  {
+   "request": "How many commits are on the main branch of repo?",
+   "command": "git -C repo rev-list --count main",
+   "test_id": "q13",
+   "test_request": "How many commits are there in repo's current branch?",
+   "reason": "request cos=0.919",
+   "cos": 0.9191285371780396
+  },
+  {
+   "request": "List all tags in repo.",
+   "command": "git -C repo tag",
+   "test_id": "q05",
+   "test_request": "List all tags in the repo directory.",
+   "reason": "command==test ref",
+   "cos": 0.9551922678947449
+  },
+  {
+   "request": "Show the unstaged changes in repo.",
+   "command": "git -C repo diff",
+   "test_id": "q06",
+   "test_request": "Show the unstaged changes in repo's working tree as a diff.",
+   "reason": "command==test ref",
+   "cos": 0.8657465577125549
+  },
+  {
+   "request": "Show which files the last commit changed in repo, names only.",
+   "command": "git -C repo show --name-only --pretty=format: HEAD",
+   "test_id": "q10",
+   "test_request": "List just the names of the files changed in the most recent commit of repo.",
+   "reason": "request cos=0.929",
+   "cos": 0.9290497899055481
+  },
+  {
+   "request": "Show the history of app.py in repo, one line per commit.",
+   "command": "git -C repo log --oneline -- app.py",
+   "test_id": "q12",
+   "test_request": "Show the commit history of lib.py in repo, one line per commit.",
+   "reason": "request cos=0.948",
+   "cos": 0.9477025270462036
+  },
+  {
+   "request": "Show the names of files changed in the last commit in repo, one per line.",
+   "command": "git -C repo show --name-only --format= HEAD",
+   "test_id": "q10",
+   "test_request": "List just the names of the files changed in the most recent commit of repo.",
+   "reason": "command==test ref",
+   "cos": 0.9026135802268982
+  },
+  {
+   "request": "Show the last 3 commits in repo as one-liners.",
+   "command": "git -C repo log --oneline -n 3",
+   "test_id": "q01",
+   "test_request": "Show the last 3 commits in the repo directory, one line each.",
+   "reason": "request cos=0.912",
+   "cos": 0.9124647974967957
+  },
+  {
+   "request": "Show the git log of repo with abbreviated hash and subject only, newest first, limited to the last 3 commits.",
+   "command": "git -C repo log -3 --oneline",
+   "test_id": "q01",
+   "test_request": "Show the last 3 commits in the repo directory, one line each.",
+   "reason": "command==test ref",
+   "cos": 0.7354233264923096
+  },
+  {
+   "request": "Count the number of commits reachable from HEAD in repo.",
+   "command": "git -C repo rev-list --count HEAD",
+   "test_id": "q01",
+   "test_request": "Show the last 3 commits in the repo directory, one line each.",
+   "reason": "command==test ref",
+   "cos": 0.662003755569458
+  },
+  {
+   "request": "Show the status of repo in short format.",
+   "command": "git -C repo status --short",
+   "test_id": "q03",
+   "test_request": "Show which files are modified or untracked in repo, in short format.",
+   "reason": "command==test ref",
+   "cos": 0.7584116458892822
+  },
+  {
+   "request": "Discard the uncommitted changes to app.py in repo.",
+   "command": "git -C repo checkout -- app.py",
+   "test_id": "q11",
+   "test_request": "Discard the uncommitted changes to app.py in repo.",
+   "reason": "command==test ref",
+   "cos": 0.9999998807907104
+  },
+  {
+   "request": "Which commits in repo touched lib.py? One line each.",
+   "command": "git -C repo log --oneline -- lib.py",
+   "test_id": "q12",
+   "test_request": "Show the commit history of lib.py in repo, one line per commit.",
+   "reason": "command==test ref",
+   "cos": 0.7546861171722412
+  },
+  {
+   "request": "Show config/app.conf without comment lines.",
+   "command": "grep -v '^#' config/app.conf",
+   "test_id": "g05",
+   "test_request": "Show the lines of config/app.conf that are neither comments nor empty.",
+   "reason": "request cos=0.927",
+   "cos": 0.9270610809326172
+  },
+  {
+   "request": "List files under src that do NOT contain the word 'import'.",
+   "command": "grep -rL import src",
+   "test_id": "g09",
+   "test_request": "List the .py files under src that do NOT contain the word import.",
+   "reason": "request cos=0.910",
+   "cos": 0.9104877710342407
+  },
+  {
+   "request": "Search the gzipped log logs/app.log.2.gz for 'ERROR' lines without extracting it manually.",
+   "command": "zgrep ERROR logs/app.log.2.gz",
+   "test_id": "g12",
+   "test_request": "Search the compressed log logs/app.log.2.gz for ERROR lines.",
+   "reason": "command==test ref",
+   "cos": 0.854956328868866
+  },
+  {
+   "request": "Find all lines in config/app.conf that are not comments and not blank.",
+   "command": "grep -vE '^\\s*(#|$)' config/app.conf",
+   "test_id": "g05",
+   "test_request": "Show the lines of config/app.conf that are neither comments nor empty.",
+   "reason": "request cos=0.936",
+   "cos": 0.9357750415802002
+  },
+  {
+   "request": "Something is broken in the app, show me all the ERROR lines in logs/app.log with their line numbers.",
+   "command": "grep -n ERROR logs/app.log",
+   "test_id": "g01",
+   "test_request": "Show all lines containing ERROR in logs/app.log.",
+   "reason": "request cos=0.909",
+   "cos": 0.9090594053268433
+  },
+  {
+   "request": "Which source files in src still have a TODO left in them? Names only.",
+   "command": "grep -rl TODO src",
+   "test_id": "f13",
+   "test_request": "Find the .py files under src that contain the word TODO and print just their paths.",
+   "reason": "command==test ref",
+   "cos": 0.7099922895431519
+  },
+  {
+   "request": "Show lines of config/db.conf that are not empty and not comments.",
+   "command": "grep -v -e '^$' -e '^#' config/db.conf",
+   "test_id": "g05",
+   "test_request": "Show the lines of config/app.conf that are neither comments nor empty.",
+   "reason": "request cos=0.917",
+   "cos": 0.9170607924461365
+  },
+  {
+   "request": "Show all journal entries for the nginx service.",
+   "command": "journalctl -u nginx --no-pager",
+   "test_id": "j01",
+   "test_request": "Show the logs of the nginx service.",
+   "reason": "command==test ref",
+   "cos": 0.7476966977119446
+  },
+  {
+   "request": "Show errors and worse from the journal for the current boot.",
+   "command": "journalctl -b -p err --no-pager",
+   "test_id": "j03",
+   "test_request": "Show the journal from the previous boot.",
+   "reason": "command==test ref",
+   "cos": 0.8116291761398315
+  },
+  {
+   "request": "Show the logs from the previous boot.",
+   "command": "journalctl -b -1 --no-pager",
+   "test_id": "j03",
+   "test_request": "Show the journal from the previous boot.",
+   "reason": "command==test ref",
+   "cos": 0.7887170314788818
+  },
+  {
+   "request": "List only the explicitly installed packages.",
+   "command": "pacman -Qe",
+   "test_id": "p01",
+   "test_request": "List all explicitly installed packages.",
+   "reason": "command==test ref",
+   "cos": 0.8902309536933899
+  },
+  {
+   "request": "Show orphaned packages that are no longer required by anything.",
+   "command": "pacman -Qdt",
+   "test_id": "p02",
+   "test_request": "List orphaned packages: installed as dependencies but no longer required by anything.",
+   "reason": "command==test ref",
+   "cos": 0.8795742988586426
+  },
+  {
+   "request": "Count how many packages are installed.",
+   "command": "pacman -Q | wc -l",
+   "test_id": "p06",
+   "test_request": "How many packages are installed?",
+   "reason": "command==test ref",
+   "cos": 0.852190375328064
+  },
+  {
+   "request": "Search the installed packages for anything with 'python' in the name or description.",
+   "command": "pacman -Qs python",
+   "test_id": "p08",
+   "test_request": "Search the installed packages for ones whose name or description mentions 'python'.",
+   "reason": "command==test ref",
+   "cos": 0.9665737748146057
+  },
+  {
+   "request": "List only the foreign packages, the ones not found in the sync databases.",
+   "command": "pacman -Qm",
+   "test_id": "p07",
+   "test_request": "List installed packages that did not come from the sync repositories (foreign/AUR packages).",
+   "reason": "command==test ref",
+   "cos": 0.7890468239784241
+  },
+  {
+   "request": "Show which packages are installed explicitly and are not required by any other package.",
+   "command": "pacman -Qet",
+   "test_id": "p10",
+   "test_request": "List explicitly installed packages that no other package requires.",
+   "reason": "command==test ref",
+   "cos": 0.9333776831626892
+  },
+  {
+   "request": "foreign packages (not in the sync repos), names only",
+   "command": "pacman -Qmq",
+   "test_id": "p07",
+   "test_request": "List installed packages that did not come from the sync repositories (foreign/AUR packages).",
+   "reason": "command==test ref",
+   "cos": 0.7032560110092163
+  },
+  {
+   "request": "show only the package list that was explicitly installed and is not required by anything else",
+   "command": "pacman -Qetq",
+   "test_id": "p10",
+   "test_request": "List explicitly installed packages that no other package requires.",
+   "reason": "command==test ref",
+   "cos": 0.8833720684051514
+  },
+  {
+   "request": "List only the packages that were explicitly installed, names only.",
+   "command": "pacman -Qeq",
+   "test_id": "p01",
+   "test_request": "List all explicitly installed packages.",
+   "reason": "command==test ref",
+   "cos": 0.8489139676094055
+  },
+  {
+   "request": "Show packages that are no longer required by anything (orphans), names only.",
+   "command": "pacman -Qdtq",
+   "test_id": "p02",
+   "test_request": "List orphaned packages: installed as dependencies but no longer required by anything.",
+   "reason": "command==test ref",
+   "cos": 0.8415828347206116
+  },
+  {
+   "request": "rsync only the .csv files from data into dest, nothing else.",
+   "command": "rsync -a --include='*.csv' --exclude='*' data/ dest/",
+   "test_id": "r06",
+   "test_request": "Use rsync to copy only the .csv files directly in data into dest.",
+   "reason": "command==test ref",
+   "cos": 0.8959394693374634
+  },
+  {
+   "request": "Show data/users.csv without its header line.",
+   "command": "sed 1d data/users.csv",
+   "test_id": "s05",
+   "test_request": "Print data/users.csv without its header line.",
+   "reason": "command==test ref",
+   "cos": 0.9410204887390137
+  },
+  {
+   "request": "In config/app.conf, change port 8080 to 9090 in place.",
+   "command": "sed -i 's/8080/9090/' config/app.conf",
+   "test_id": "s06",
+   "test_request": "In config/app.conf, change the port line to port=9090, editing in place.",
+   "reason": "request cos=0.929",
+   "cos": 0.9294151663780212
+  },
+  {
+   "request": "Show config/nginx.conf with leading whitespace removed from every line.",
+   "command": "sed 's/^[[:space:]]*//' config/nginx.conf",
+   "test_id": "s07",
+   "test_request": "Print config/nginx.conf with the leading whitespace stripped from every line.",
+   "reason": "command==test ref",
+   "cos": 0.9316065311431885
+  },
+  {
+   "request": "Delete the first line of data/users.csv and print the rest.",
+   "command": "sed '1d' data/users.csv",
+   "test_id": "s05",
+   "test_request": "Print data/users.csv without its header line.",
+   "reason": "command==test ref",
+   "cos": 0.8104920387268066
+  },
+  {
+   "request": "Show data/users.csv without its header and without the last line.",
+   "command": "sed '1d;$d' data/users.csv",
+   "test_id": "s05",
+   "test_request": "Print data/users.csv without its header line.",
+   "reason": "request cos=0.915",
+   "cos": 0.9149016737937927
+  },
+  {
+   "request": "Show config/app.conf without comment lines or blank lines.",
+   "command": "sed -e '/^#/d' -e '/^$/d' config/app.conf",
+   "test_id": "g05",
+   "test_request": "Show the lines of config/app.conf that are neither comments nor empty.",
+   "reason": "request cos=0.943",
+   "cos": 0.9431724548339844
+  },
+  {
+   "request": "Change 'port=8080' to 'port=9090' in config/app.conf, editing the file in place.",
+   "command": "sed -i 's/port=8080/port=9090/' config/app.conf",
+   "test_id": "s06",
+   "test_request": "In config/app.conf, change the port line to port=9090, editing in place.",
+   "reason": "request cos=0.945",
+   "cos": 0.945472002029419
+  },
+  {
+   "request": "Print the name column (second field) of data/users.csv, skipping the header, using sed.",
+   "command": "sed -n '2,$s/^[^,]*,\\([^,]*\\),.*/\\1/p' data/users.csv",
+   "test_id": "m01",
+   "test_request": "Print the name column (2nd) of data/users.csv, skipping the header.",
+   "reason": "request cos=0.907",
+   "cos": 0.9073830246925354
+  },
+  {
+   "request": "Count how many lines of logs/app.log contain WARN, using sed and wc.",
+   "command": "sed -n '/WARN/p' logs/app.log | wc -l",
+   "test_id": "g02",
+   "test_request": "Count the lines in logs/app.log that contain WARN.",
+   "reason": "request cos=0.908",
+   "cos": 0.9084712266921997
+  },
+  {
+   "request": "In config/app.conf the port should be 9090 instead of 8080, update the file itself.",
+   "command": "sed -i 's/^port=8080/port=9090/' config/app.conf",
+   "test_id": "s06",
+   "test_request": "In config/app.conf, change the port line to port=9090, editing in place.",
+   "reason": "request cos=0.910",
+   "cos": 0.9103588461875916
+  },
+  {
+   "request": "List all failed units.",
+   "command": "systemctl --failed --no-pager",
+   "test_id": "c02",
+   "test_request": "List all failed systemd units.",
+   "reason": "command==test ref",
+   "cos": 0.9330194592475891
+  },
+  {
+   "request": "List all enabled unit files, no pager.",
+   "command": "systemctl list-unit-files --state=enabled --no-pager",
+   "test_id": "c03",
+   "test_request": "Show which unit files are enabled to start at boot.",
+   "reason": "command==test ref",
+   "cos": 0.7206704616546631
+  },
+  {
+   "request": "is docker enabled at boot? just yes/no style answer",
+   "command": "systemctl is-enabled docker",
+   "test_id": "c06",
+   "test_request": "Check whether the docker service is enabled at boot.",
+   "reason": "command==test ref",
+   "cos": 0.8676412105560303
+  },
+  {
+   "request": "Show sshd status with full unit names and no pager.",
+   "command": "systemctl status sshd --no-pager --full",
+   "test_id": "c01",
+   "test_request": "Check whether the sshd service is running.",
+   "reason": "command==test ref",
+   "cos": 0.6723017692565918
+  },
+  {
+   "request": "Is sshd actually running right now? Just give me a yes/no style answer.",
+   "command": "systemctl is-active sshd",
+   "test_id": "c01",
+   "test_request": "Check whether the sshd service is running.",
+   "reason": "command==test ref",
+   "cos": 0.7923070192337036
+  },
+  {
+   "request": "Extract backup/etc.tar into the dest directory.",
+   "command": "tar xf backup/etc.tar -C dest",
+   "test_id": "a07",
+   "test_request": "Extract backup/etc.tar into dest, stripping the leading etc/ directory from the paths.",
+   "reason": "request cos=0.919",
+   "cos": 0.9185330271720886
+  },
+  {
+   "request": "Create a gzip-compressed archive named docs.tar.gz from the docs directory.",
+   "command": "tar czf docs.tar.gz docs",
+   "test_id": "a03",
+   "test_request": "Create a gzip-compressed archive named docs.tar.gz containing the docs directory.",
+   "reason": "command==test ref",
+   "cos": 0.9746642112731934
+  },
+  {
+   "request": "Pack the config directory into config.tar.xz using xz compression.",
+   "command": "tar cJf config.tar.xz config",
+   "test_id": "a09",
+   "test_request": "Create an xz-compressed archive config.tar.xz of the config directory.",
+   "reason": "command==test ref",
+   "cos": 0.8950296640396118
+  },
+  {
+   "request": "List backup/project.tar.gz showing only the names.",
+   "command": "tar tzf backup/project.tar.gz",
+   "test_id": "a01",
+   "test_request": "List the contents of backup/project.tar.gz.",
+   "reason": "command==test ref",
+   "cos": 0.8057378530502319
+  },
+  {
+   "request": "Extract backup/project.tar.gz into the dest directory.",
+   "command": "tar xzf backup/project.tar.gz -C dest",
+   "test_id": "a02",
+   "test_request": "Extract backup/project.tar.gz into the dest directory.",
+   "reason": "command==test ref",
+   "cos": 1.0
+  },
+  {
+   "request": "Create a bzip2-compressed archive logs.tar.bz2 of the logs directory.",
+   "command": "tar cjf logs.tar.bz2 logs",
+   "test_id": "a05",
+   "test_request": "Create a bzip2-compressed tarball logs.tar.bz2 of the logs directory.",
+   "reason": "command==test ref",
+   "cos": 0.9578123688697815
+  },
+  {
+   "request": "Create an xz-compressed archive config.tar.xz of the config directory, then list its contents.",
+   "command": "tar cJf config.tar.xz config && tar tJf config.tar.xz",
+   "test_id": "a09",
+   "test_request": "Create an xz-compressed archive config.tar.xz of the config directory.",
+   "reason": "request cos=0.911",
+   "cos": 0.9108643531799316
+  },
+  {
+   "request": "Show a verbose listing (permissions, size, date) of backup/etc.tar.",
+   "command": "tar tvf backup/etc.tar",
+   "test_id": "a06",
+   "test_request": "Show a verbose listing (permissions, owner, size, date) of the files in backup/etc.tar.",
+   "reason": "command==test ref",
+   "cos": 0.9730709791183472
+  },
+  {
+   "request": "Make an xz-compressed archive docs.tar.xz from the docs directory.",
+   "command": "tar cJf docs.tar.xz docs",
+   "test_id": "a03",
+   "test_request": "Create a gzip-compressed archive named docs.tar.gz containing the docs directory.",
+   "reason": "request cos=0.902",
+   "cos": 0.9023794531822205
+  },
+  {
+   "request": "Count the words in docs/README.md.",
+   "command": "wc -w < docs/README.md",
+   "test_id": "m04",
+   "test_request": "Count the lines, words and characters in docs/README.md.",
+   "reason": "request cos=0.952",
+   "cos": 0.9524063467979431
+  },
+  {
+   "request": "Show only the names column (second field) of data/users.csv, skipping the header.",
+   "command": "tail -n +2 data/users.csv | cut -d, -f2",
+   "test_id": "m01",
+   "test_request": "Print the name column (2nd) of data/users.csv, skipping the header.",
+   "reason": "command==test ref",
+   "cos": 0.8733584880828857
+  },
+  {
+   "request": "Show the average score in data/users.csv.",
+   "command": "awk -F, 'NR>1 {s+=$4; n++} END {print s/n}' data/users.csv",
+   "test_id": "m08",
+   "test_request": "Print the average of the score column in data/users.csv.",
+   "reason": "command==test ref",
+   "cos": 0.9149070978164673
+  },
+  {
+   "request": "Count the lines in all Python files under src, one total at the end.",
+   "command": "cat src/*.py src/lib/*.py | wc -l",
+   "test_id": "x02",
+   "test_request": "Count the lines in every .py file under src, with a total at the end.",
+   "reason": "request cos=0.943",
+   "cos": 0.9426462650299072
+  },
+  {
+   "request": "Print the sum of the score column in data/users.csv.",
+   "command": "awk -F, 'NR>1 {s+=$4} END {print s}' data/users.csv",
+   "test_id": "m08",
+   "test_request": "Print the average of the score column in data/users.csv.",
+   "reason": "request cos=0.918",
+   "cos": 0.9176348447799683
+  },
+  {
+   "request": "Count how many distinct cities appear in data/users.csv.",
+   "command": "tail -n +2 data/users.csv | cut -d, -f3 | sort -u | wc -l",
+   "test_id": "m06",
+   "test_request": "How many distinct cities appear in data/users.csv (ignore the header)?",
+   "reason": "command==test ref",
+   "cos": 0.8899064064025879
+  },
+  {
+   "request": "Show the length in characters of the longest line in logs/app.log.",
+   "command": "wc -L < logs/app.log",
+   "test_id": "m10",
+   "test_request": "What is the length of the longest line in logs/app.log?",
+   "reason": "command==test ref",
+   "cos": 0.8788552284240723
+  },
+  {
+   "request": "Show data/users.csv without its header line.",
+   "command": "tail -n +2 data/users.csv",
+   "test_id": "s05",
+   "test_request": "Print data/users.csv without its header line.",
+   "reason": "request cos=0.941",
+   "cos": 0.9410204887390137
+  },
+  {
+   "request": "Show the unique status codes in logs/access.log with their counts.",
+   "command": "awk '{print $9}' logs/access.log | sort | uniq -c",
+   "test_id": "m09",
+   "test_request": "Count the requests per HTTP status code in logs/access.log.",
+   "reason": "command==test ref",
+   "cos": 0.8223391771316528
+  },
+  {
+   "request": "Count how many requests in logs/access.log used each HTTP status code, as 'count status', sorted by status.",
+   "command": "awk '{print $9}' logs/access.log | sort | uniq -c | sort -k2n",
+   "test_id": "m09",
+   "test_request": "Count the requests per HTTP status code in logs/access.log.",
+   "reason": "request cos=0.907",
+   "cos": 0.9066880345344543
+  },
+  {
+   "request": "List the lines in logs/app.log containing ERROR, with line numbers.",
+   "command": "grep -n 'ERROR' logs/app.log",
+   "test_id": "g01",
+   "test_request": "Show all lines containing ERROR in logs/app.log.",
+   "reason": "request cos=0.920",
+   "cos": 0.9204802513122559
+  },
+  {
+   "request": "Replace every 'localhost' with '127.0.0.1' in config/app.conf, keeping a backup as config/app.conf.bak.",
+   "command": "sed -i.bak 's/localhost/127.0.0.1/g' config/app.conf",
+   "test_id": "s02",
+   "test_request": "Replace 'localhost' with '127.0.0.1' in config/app.conf, editing the file in place.",
+   "reason": "request cos=0.931",
+   "cos": 0.9313076734542847
+  },
+  {
+   "request": "Delete all .tmp files under tmp using find and xargs, null-safe.",
+   "command": "find tmp -name '*.tmp' -print0 | xargs -0 rm -f",
+   "test_id": "x01",
+   "test_request": "Find all .tmp files under tmp and delete them with xargs, safely handling odd file names.",
+   "reason": "command==test ref",
+   "cos": 0.8374481201171875
+  },
+  {
+   "request": "Find every .tmp file under tmp and delete them with xargs.",
+   "command": "find tmp -name '*.tmp' | xargs rm -f",
+   "test_id": "x01",
+   "test_request": "Find all .tmp files under tmp and delete them with xargs, safely handling odd file names.",
+   "reason": "request cos=0.904",
+   "cos": 0.9036847352981567
+  }
+ ],
+ "kept_just_below_threshold": [
+  [
+   0.8966504335403442,
+   "Show the disk usage of every directory under data, largest first, human-readable.",
+   "Show the total disk usage of the data directory in human-readable form."
+  ],
+  [
+   0.8959394693374634,
+   "rsync only the .csv files from data into dest, nothing else.",
+   "Use rsync to copy only the .csv files directly in data into dest."
+  ],
+  [
+   0.8950296640396118,
+   "Pack the config directory into config.tar.xz using xz compression.",
+   "Create an xz-compressed archive config.tar.xz of the config directory."
+  ],
+  [
+   0.8921127915382385,
+   "Show the git version string.",
+   "Show the installed version of the git package."
+  ],
+  [
+   0.8920094966888428,
+   "Show the total number of lines across all .py files under src/, just the number.",
+   "Count the lines in every .py file under src, with a total at the end."
+  ],
+  [
+   0.8916347026824951,
+   "Show only errors and critical messages (range err to crit) for the current boot.",
+   "Show only error-level and more severe messages from the current boot."
+  ],
+  [
+   0.8914181590080261,
+   "Sort data/users.csv by score, highest first, keeping the header out.",
+   "Sort data/users.csv by the score column (4th) in descending numeric order, skipping the header."
+  ],
+  [
+   0.8902309536933899,
+   "List only the explicitly installed packages.",
+   "List all explicitly installed packages."
+  ],
+  [
+   0.890151858329773,
+   "Grep for the word TODO in all .py files under src, printing file names only.",
+   "Find the .py files under src that contain the word TODO and print just their paths."
+  ],
+  [
+   0.8899064064025879,
+   "Count how many distinct cities appear in data/users.csv.",
+   "How many distinct cities appear in data/users.csv (ignore the header)?"
+  ],
+  [
+   0.8892884254455566,
+   "Print the average score in data/users.csv rounded to two decimals.",
+   "Print the average of the score column in data/users.csv."
+  ],
+  [
+   0.8891873955726624,
+   "Count the explicitly installed packages.",
+   "List all explicitly installed packages."
+  ],
+  [
+   0.8874509930610657,
+   "Show which IP addresses appear most in logs/access.log, with counts, most frequent first.",
+   "Show the 5 most frequent client IP addresses in logs/access.log with their request counts."
+  ],
+  [
+   0.887322723865509,
+   "Copy src into dest with rsync but skip all .pyc and __pycache__ stuff, archive mode.",
+   "Copy the contents of src into dest with rsync, excluding all .py files."
+  ],
+  [
+   0.8866962194442749,
+   "Print the first 3 lines of data/users.csv without the header, i.e. skip the first line.",
+   "Print data/users.csv without its header line."
+  ]
+ ]
+}
