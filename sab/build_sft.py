@@ -8,7 +8,8 @@ from .prompts import planner_prompt
 from .validate_flagcheck import mutants
 
 rng = random.Random(7)
-rows = [json.loads(l) for l in open("data/train_planner.jsonl")]
+src = sys.argv[2] if len(sys.argv) > 2 else "data/train_planner.jsonl"
+rows = [json.loads(l) for l in open(src)]
 out = []
 retry = 0
 for r in rows:

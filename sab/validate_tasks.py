@@ -1,7 +1,7 @@
 import json, sys
 from sab.score import Scorer, same_output
 tasks = [json.loads(l) for l in open(sys.argv[1])]
-S = Scorer(); base = S.base_state(); bad = 0
+S = Scorer(variant=int(sys.argv[2]) if len(sys.argv) > 2 else 0); base = S.base_state(); bad = 0
 for t in tasks:
     probs = []
     if t["mode"] != "equiv":

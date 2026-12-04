@@ -57,7 +57,8 @@ class Result:
 class Fixture:
     """One built fixture (work tree + journal); reused across many runs, rebuilt on demand."""
 
-    def __init__(self, base: Path | None = None):
+    def __init__(self, base: Path | None = None, variant: int = 0):
+        self.variant = variant
         self.base = Path(tempfile.mkdtemp(prefix="sabfix-", dir=base or (HEAVY / "tmp")))
         self.rebuild()
 
@@ -65,7 +66,7 @@ class Fixture:
         for sub in ("work", "journal"):
             shutil.rmtree(self.base / sub, ignore_errors=True)
         now = time.time()
-        fixture.build(self.base / "work", now)
+        fixture.build(self.base / "work", now, self.variant)
         fixture.build_journal(self.base / "journal", now)
         (self.base / "etc").mkdir(exist_ok=True)
         (self.base / "etc/passwd").write_text("root:x:0:0::/root:/bin/bash\nuser:x:1000:1000::/home/user:/bin/bash\nalpm:x:976:976::/:/usr/bin/nologin\n")

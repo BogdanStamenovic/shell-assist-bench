@@ -25,6 +25,7 @@ def main():
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--maxlen", type=int, default=512)
+    ap.add_argument("--micro", type=int, default=4, help="micro-batch; gradients accumulate to --batch")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     random.seed(a.seed)
@@ -65,8 +66,15 @@ def main():
             ids = torch.tensor([x[0] + [tok.pad_token_id] * (L - len(x[0])) for x in b]).cuda()
             lab = torch.tensor([x[1] + [-100] * (L - len(x[1])) for x in b]).cuda()
             att = torch.tensor([[1] * len(x[0]) + [0] * (L - len(x[0])) for x in b]).cuda()
-            loss = model(input_ids=ids, attention_mask=att, labels=lab).loss
-            loss.backward()
+            # micro-batches: the 151k-vocab logits of a full batch don't fit in 8 GB.
+            # loss is averaged per micro-batch, then weighted by its share of target tokens.
+            ntok = (lab[:, 1:] != -100).sum()
+            for s0 in range(0, len(b), a.micro):
+                part = slice(s0, s0 + a.micro)
+                l = model(input_ids=ids[part], attention_mask=att[part], labels=lab[part]).loss
+                w = (lab[part][:, 1:] != -100).sum() / ntok
+                (l * w).backward()
+                loss = l
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
             sched.step()

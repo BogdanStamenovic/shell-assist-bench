@@ -60,8 +60,8 @@ def norm_cmd(cmd: str) -> tuple | None:
 class Scorer:
     """Caches reference results for one fixture build."""
 
-    def __init__(self, fx: sandbox.Fixture | None = None, timeout: float = 10.0):
-        self.fx = fx or sandbox.Fixture()
+    def __init__(self, fx: sandbox.Fixture | None = None, timeout: float = 10.0, variant: int = 0):
+        self.fx = fx or sandbox.Fixture(variant=variant)
         self.timeout = timeout
         self._ref: dict[str, list[sandbox.Result]] = {}
         self._base_state: str | None = None

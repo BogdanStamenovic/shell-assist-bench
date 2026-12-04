@@ -32,7 +32,7 @@ def _w(p: Path, text: str | bytes, age_days: float = 1.0, now: float | None = No
 
 
 def _rand_bytes(seed: int, n: int) -> bytes:
-    return random.Random(seed).randbytes(n)
+    return random.Random(seed + SEED_OFF).randbytes(n)
 
 
 ACCESS_IPS = ["10.0.0.5", "10.0.0.7", "192.168.1.20", "172.16.4.2", "10.0.0.5", "203.0.113.9"]
@@ -41,7 +41,7 @@ ACCESS_CODES = [200, 200, 200, 304, 404, 500, 200, 301, 403]
 
 
 def access_log(seed: int, n: int) -> str:
-    r = random.Random(seed)
+    r = random.Random(seed + SEED_OFF)
     lines = []
     for i in range(n):
         ip = r.choice(ACCESS_IPS)
@@ -56,7 +56,7 @@ def access_log(seed: int, n: int) -> str:
 
 
 def app_log(seed: int, n: int) -> str:
-    r = random.Random(seed)
+    r = random.Random(seed + SEED_OFF)
     lvls = ["INFO", "INFO", "INFO", "DEBUG", "WARN", "ERROR"]
     msgs = {
         "INFO": ["request served", "user login ok", "cache refreshed", "job started", "job finished"],
@@ -72,7 +72,37 @@ def app_log(seed: int, n: int) -> str:
     return "\n".join(out) + "\n"
 
 
-def build(root: Path, now: float | None = None) -> Path:
+# Robustness variant (variant=1): same structure, different names, contents and author.
+# Only names that never occur inside archives or git-tracked paths are renamed, so the
+# references stay meaningful. Applied to requests/refs by tasks_variant.py.
+VARIANT_RENAMES = [
+    ("project.tar.gz", "bundle.tar.gz"), ("etc.tar", "system.tar"),
+    ("access.log", "web.log"), ("app.log", "service.log"), ("error.log", "fail.log"),
+    ("users.csv", "people.csv"), ("sales.csv", "orders.csv"), ("numbers.txt", "values.txt"),
+    ("words.txt", "terms.txt"), ("app.conf", "server.conf"), ("db.conf", "database.conf"),
+    ("nginx.conf", "proxy.conf"), ("main.py", "run.py"), ("guide.TXT", "manual.TXT"),
+    ("huge.iso", "image.iso"), ("large.bin", "blob.bin"), ("medium.bin", "chunk.bin"),
+    ("src", "code"), ("docs", "manuals"), ("logs", "logfiles"), ("config", "settings"), ("data", "datasets"),
+    ("photos", "pictures"), ("backup", "archives"), ("dest", "target"), ("tmp", "scratch"), ("repo", "workspace"),
+    ("cache", "stash"), ("Bob", "Dana"),
+]
+SEED_OFF = 0
+AUTHOR2 = ("Bob", "bob@example.com")
+
+
+def build(root: Path, now: float | None = None, variant: int = 0) -> Path:
+    global SEED_OFF, AUTHOR2
+    SEED_OFF, AUTHOR2 = (1000, ("Dana", "dana@example.com")) if variant else (0, ("Bob", "bob@example.com"))
+    try:
+        _build_body(root, now)
+        if variant:
+            _rename_in_place(root)
+    finally:
+        SEED_OFF, AUTHOR2 = 0, ("Bob", "bob@example.com")
+    return root
+
+
+def _build_body(root: Path, now: float | None = None) -> Path:
     now = now or time.time()
     w = root
     w.mkdir(parents=True, exist_ok=True)
@@ -175,8 +205,8 @@ def build(root: Path, now: float | None = None) -> Path:
     commits = [
         ("README.md", "# demo\n", "Initial commit", "2026-11-01T10:00:00", None),
         ("app.py", "print('v1')\n", "Add app", "2026-11-02T11:00:00", None),
-        ("app.py", "print('v2')\n", "Fix bug in app", "2026-11-05T09:30:00", ("Bob", "bob@example.com")),
-        ("lib.py", "def f(): pass\n", "Add lib", "2026-11-10T14:00:00", ("Bob", "bob@example.com")),
+        ("app.py", "print('v2')\n", "Fix bug in app", "2026-11-05T09:30:00", AUTHOR2),
+        ("lib.py", "def f(): pass\n", "Add lib", "2026-11-10T14:00:00", AUTHOR2),
         ("README.md", "# demo\n\nusage: run app\n", "Update docs", "2026-11-20T16:45:00", None),
     ]
     for f, content, msg, date, author in commits:
@@ -191,6 +221,25 @@ def build(root: Path, now: float | None = None) -> Path:
     (repo / "app.py").write_text("print('v3 wip')\n")
     (repo / "notes.txt").write_text("untracked\n")
     return w
+
+
+def _rename_in_place(root: Path):
+    ren = {a: b for a, b in VARIANT_RENAMES if a != "Bob"}
+    for p in sorted(root.rglob("*"), key=lambda x: -len(x.parts)):  # deepest first
+        rel = p.relative_to(root)
+        if rel.parts[0] == "repo" and len(rel.parts) > 1:
+            continue  # git-tracked content keeps its names
+        new = ren.get(p.name)
+        if new is None and not p.is_dir():
+            for k, v in ren.items():
+                if "." in k and p.name.startswith(k + "."):  # app.log.1, app.log.2.gz
+                    new = v + p.name[len(k):]
+                    break
+        if new:
+            st = p.lstat()
+            q = p.with_name(new)
+            p.rename(q)
+            os.utime(q, (st.st_atime, st.st_mtime))
 
 
 def _journal_export(entries) -> bytes:

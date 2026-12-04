@@ -1,0 +1,966 @@
+{
+ "instruct/A0": {
+  "ok": 12,
+  "n": 47,
+  "rows": [
+   {
+    "id": "fs1",
+    "out": "```bash\nfind docs -name \"*.md\"\n```",
+    "ok": true
+   },
+   {
+    "id": "fs2",
+    "out": "find . -name \"app.conf\"",
+    "ok": true
+   },
+   {
+    "id": "fs3",
+    "out": "ls -a src",
+    "ok": false
+   },
+   {
+    "id": "fs4",
+    "out": "find . -type f -size +10M -exec ls -lh {} \\;",
+    "ok": false
+   },
+   {
+    "id": "fs5",
+    "out": "rm -f *.o",
+    "ok": false
+   },
+   {
+    "id": "fs6",
+    "out": "find /var/log -type f -mtime +1 | xargs ls -l --color=auto",
+    "ok": false
+   },
+   {
+    "id": "as1",
+    "out": "ls -l /backup/etc.tar",
+    "ok": false
+   },
+   {
+    "id": "as2",
+    "out": "tar -czvf /path/to/backup/etc.tar */",
+    "ok": false
+   },
+   {
+    "id": "as3",
+    "out": "tar -czvf photos.tar photos Directory",
+    "ok": false
+   },
+   {
+    "id": "as4",
+    "out": "tar -czvf archive.tar.gz data/archive",
+    "ok": true
+   },
+   {
+    "id": "gs1",
+    "out": "grep -i \"login\" /var/log/app.log",
+    "ok": false
+   },
+   {
+    "id": "gs2",
+    "out": "`grep -c \"ERROR\" error.log`",
+    "ok": false
+   },
+   {
+    "id": "gs3",
+    "out": "find src -name \"*.js\" -exec grep -l \"console.log\" {} \\; | xargs grep -l \"console.log\"",
+    "ok": false
+   },
+   {
+    "id": "gs4",
+    "out": "grep \"Belgrade\" users.csv",
+    "ok": false
+   },
+   {
+    "id": "gs5",
+    "out": "ls -1 docs | grep example.com",
+    "ok": false
+   },
+   {
+    "id": "ss1",
+    "out": "cat data/words.txt | head -n 3",
+    "ok": false
+   },
+   {
+    "id": "ss2",
+    "out": "echo \"replace apple with pear\" | sed -i 's/apple/pear/g' data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ss3",
+    "out": "echo \"\" | less docs/README.md",
+    "ok": true
+   },
+   {
+    "id": "ss4",
+    "out": "echo \"true\" | grep -iE '^config\\//app\\.conf'",
+    "ok": false
+   },
+   {
+    "id": "ds1",
+    "out": "ls -lh /path/to/logs | awk '{print $5}'",
+    "ok": false
+   },
+   {
+    "id": "ds2",
+    "out": "sort data/words.txt -o sorted_words.txt",
+    "ok": false
+   },
+   {
+    "id": "ds3",
+    "out": "df -h /photos | awk '{print $5}'",
+    "ok": false
+   },
+   {
+    "id": "xs1",
+    "out": "find tmp -name \"*.o\" | xargs rm",
+    "ok": true
+   },
+   {
+    "id": "xs2",
+    "out": "ls -1 src | grep -v 'node_modules' | xargs wc -l",
+    "ok": false
+   },
+   {
+    "id": "xs3",
+    "out": "grep -r \"host\" /config/*.conf",
+    "ok": false
+   },
+   {
+    "id": "rs1",
+    "out": "rsync -avz --delete src/dest/",
+    "ok": false
+   },
+   {
+    "id": "rs2",
+    "out": "rsync -avz docs/ dest/",
+    "ok": true
+   },
+   {
+    "id": "rs3",
+    "out": "rsync -avz --exclude=archive/ data/ dest/data-backup",
+    "ok": true
+   },
+   {
+    "id": "qs1",
+    "out": "git log",
+    "ok": false
+   },
+   {
+    "id": "qs2",
+    "out": "git rev-parse --abbrev-ref HEAD",
+    "ok": false
+   },
+   {
+    "id": "qs3",
+    "out": "```bash\ngit status --porcelain\n```",
+    "ok": false
+   },
+   {
+    "id": "qs4",
+    "out": "diff --git a/README b/README diff --git a/README b/README",
+    "ok": false
+   },
+   {
+    "id": "qs5",
+    "out": "cd /path/to/repo\ngit push origin master --force",
+    "ok": false
+   },
+   {
+    "id": "js1",
+    "out": "sudo journalctl -u crond",
+    "ok": false
+   },
+   {
+    "id": "js2",
+    "out": "tail -f /var/log/docker/last-5.log",
+    "ok": false
+   },
+   {
+    "id": "js3",
+    "out": "journalctl --warnings --more-severe",
+    "ok": false
+   },
+   {
+    "id": "js4",
+    "out": "last 2h journal -l",
+    "ok": false
+   },
+   {
+    "id": "cs1",
+    "out": "sudo systemctl status nginx",
+    "ok": true
+   },
+   {
+    "id": "cs2",
+    "out": "```bash\nsudo systemctl list-timers --all\n```",
+    "ok": true
+   },
+   {
+    "id": "cs3",
+    "out": "sudo dpkg -L sshd.service",
+    "ok": false
+   },
+   {
+    "id": "ps1",
+    "out": "```bash\ndpkg --get-selections | grep -v '^d' | xargs dpkg -l\n```",
+    "ok": false
+   },
+   {
+    "id": "ps2",
+    "out": "grep",
+    "ok": false
+   },
+   {
+    "id": "ps3",
+    "out": "```bash\nfind / -name \"*sed\" -print0 | xargs -0 ls -l\n```",
+    "ok": false
+   },
+   {
+    "id": "ps4",
+    "out": "pkg info git",
+    "ok": false
+   },
+   {
+    "id": "ms1",
+    "out": "tail -n 10 access.log",
+    "ok": false
+   },
+   {
+    "id": "ms2",
+    "out": "`wc -l < data/words.txt`",
+    "ok": true
+   },
+   {
+    "id": "ms3",
+    "out": "```bash\ngrep -oE '\\w+' data/words.txt | sort | uniq\n```",
+    "ok": true
+   }
+  ]
+ },
+ "instruct/A": {
+  "ok": 35,
+  "n": 47,
+  "rows": [
+   {
+    "id": "fs1",
+    "out": "find docs -type f -name '*.md'",
+    "ok": true
+   },
+   {
+    "id": "fs2",
+    "out": "find . -type f -name 'app.conf'",
+    "ok": true
+   },
+   {
+    "id": "fs3",
+    "out": "find src -mindepth 1 -maxdepth 1 -type d",
+    "ok": false
+   },
+   {
+    "id": "fs4",
+    "out": "find . -type f -size +10M",
+    "ok": true
+   },
+   {
+    "id": "fs5",
+    "out": "find tmp -name '*.o' | xargs rm -f",
+    "ok": true
+   },
+   {
+    "id": "fs6",
+    "out": "find logs -type f -mtime +2 --printf '%p\\n'",
+    "ok": false
+   },
+   {
+    "id": "as1",
+    "out": "tar tf backup/etc.tar",
+    "ok": true
+   },
+   {
+    "id": "as2",
+    "out": "tar xOf backup/etc.tar .",
+    "ok": false
+   },
+   {
+    "id": "as3",
+    "out": "tar cf photos.tar --no-recursion photos",
+    "ok": false
+   },
+   {
+    "id": "as4",
+    "out": "tar czf archive.tar.gz data/archive",
+    "ok": true
+   },
+   {
+    "id": "gs1",
+    "out": "grep login logs/app.log",
+    "ok": true
+   },
+   {
+    "id": "gs2",
+    "out": "grep -c ERROR logs/error.log",
+    "ok": true
+   },
+   {
+    "id": "gs3",
+    "out": "find src -name '*.js' | xargs grep -H console.log",
+    "ok": true
+   },
+   {
+    "id": "gs4",
+    "out": "grep Belgrade data/users.csv",
+    "ok": true
+   },
+   {
+    "id": "gs5",
+    "out": "grep -rl example.com docs",
+    "ok": true
+   },
+   {
+    "id": "ss1",
+    "out": "sed -n '3p' data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ss2",
+    "out": "sed -i 's/apple/pear/g' data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ss3",
+    "out": "sed 's/^/&/; s/\\n$/\\n/' docs/README.md",
+    "ok": true
+   },
+   {
+    "id": "ss4",
+    "out": "sed 's/^true/false/' config/app.conf",
+    "ok": false
+   },
+   {
+    "id": "ds1",
+    "out": "du -sh logs/*.log",
+    "ok": false
+   },
+   {
+    "id": "ds2",
+    "out": "sort data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ds3",
+    "out": "du -sk photos",
+    "ok": true
+   },
+   {
+    "id": "xs1",
+    "out": "find tmp -name '*.o' | xargs rm -f",
+    "ok": true
+   },
+   {
+    "id": "xs2",
+    "out": "find src -name '*.js' | xargs wc -l",
+    "ok": true
+   },
+   {
+    "id": "xs3",
+    "out": "find config -name '*.conf' | xargs grep -H host",
+    "ok": true
+   },
+   {
+    "id": "rs1",
+    "out": "rsync -a --mkpath config/ dest/config/",
+    "ok": true
+   },
+   {
+    "id": "rs2",
+    "out": "rsync -av docs/ dest/",
+    "ok": true
+   },
+   {
+    "id": "rs3",
+    "out": "rsync -a --exclude=archive data/ dest/data-backup/",
+    "ok": true
+   },
+   {
+    "id": "qs1",
+    "out": "git -C repo log --oneline",
+    "ok": true
+   },
+   {
+    "id": "qs2",
+    "out": "git -C repo rev-parse --name-only HEAD",
+    "ok": false
+   },
+   {
+    "id": "qs3",
+    "out": "git -C repo ls-files --others",
+    "ok": false
+   },
+   {
+    "id": "qs4",
+    "out": "git -C repo diff --no-index",
+    "ok": false
+   },
+   {
+    "id": "qs5",
+    "out": "git -C repo branch --delete hotfix",
+    "ok": true
+   },
+   {
+    "id": "js1",
+    "out": "journalctl -u cron --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js2",
+    "out": "journalctl -u docker -n 5 --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js3",
+    "out": "journalctl -p warning --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js4",
+    "out": "journalctl -p err --since '2 hours ago' --no-pager",
+    "ok": false
+   },
+   {
+    "id": "cs1",
+    "out": "systemctl status nginx --no-pager",
+    "ok": true
+   },
+   {
+    "id": "cs2",
+    "out": "systemctl list-timers --all --no-pager",
+    "ok": true
+   },
+   {
+    "id": "cs3",
+    "out": "systemctl list-dependencies sshd.service --no-pager",
+    "ok": true
+   },
+   {
+    "id": "ps1",
+    "out": "pacman -Qq",
+    "ok": true
+   },
+   {
+    "id": "ps2",
+    "out": "pacman -Qoq /usr/bin/grep",
+    "ok": false
+   },
+   {
+    "id": "ps3",
+    "out": "pacman -Ql sed",
+    "ok": true
+   },
+   {
+    "id": "ps4",
+    "out": "pacman -Qi git | grep '^Version'",
+    "ok": false
+   },
+   {
+    "id": "ms1",
+    "out": "head -n 10 logs/access.log",
+    "ok": true
+   },
+   {
+    "id": "ms2",
+    "out": "wc -l < data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ms3",
+    "out": "grep -oE '\\w+' data/words.txt | sort -u",
+    "ok": true
+   }
+  ]
+ },
+ "coder/A0": {
+  "ok": 15,
+  "n": 47,
+  "rows": [
+   {
+    "id": "fs1",
+    "out": "```bash\nfind docs -type f -name \"*.md\"\n```",
+    "ok": true
+   },
+   {
+    "id": "fs2",
+    "out": "```bash\nfind . -name \"app.conf\"\n```",
+    "ok": true
+   },
+   {
+    "id": "fs3",
+    "out": "ls -r src/",
+    "ok": false
+   },
+   {
+    "id": "fs4",
+    "out": "```bash\nfind . -type f -size +10M\n```",
+    "ok": true
+   },
+   {
+    "id": "fs5",
+    "out": "```bash\nrm -rf tmp/*.o\n```",
+    "ok": true
+   },
+   {
+    "id": "fs6",
+    "out": "```bash\nfind /var/log -type f -mtime +2\n```",
+    "ok": false
+   },
+   {
+    "id": "as1",
+    "out": "tar -tf backup/etc.tar",
+    "ok": true
+   },
+   {
+    "id": "as2",
+    "out": "tar -xvf /etc.tar -C .",
+    "ok": false
+   },
+   {
+    "id": "as3",
+    "out": "tar -czvf photos.tar photos",
+    "ok": false
+   },
+   {
+    "id": "as4",
+    "out": "tar -czvf archive.tar.gz data/archive",
+    "ok": true
+   },
+   {
+    "id": "gs1",
+    "out": "```bash\ngrep -i \"login\" /var/log/app.log\n```",
+    "ok": false
+   },
+   {
+    "id": "gs2",
+    "out": "`grep -c \"ERROR\" error.log`",
+    "ok": false
+   },
+   {
+    "id": "gs3",
+    "out": "```bash\nfind src -name \"console.log\" | xargs grep -n\n```",
+    "ok": false
+   },
+   {
+    "id": "gs4",
+    "out": "```bash\ncat users.csv | grep Belgrade\n```",
+    "ok": false
+   },
+   {
+    "id": "gs5",
+    "out": "ls -l docs | grep example.com",
+    "ok": false
+   },
+   {
+    "id": "ss1",
+    "out": "cat words.txt | head -n 3",
+    "ok": false
+   },
+   {
+    "id": "ss2",
+    "out": "```bash\nsed -i 's/apple/pear/g' data/words.txt\n```",
+    "ok": true
+   },
+   {
+    "id": "ss3",
+    "out": "```bash\ncat docs/README.md | sed 's/\\n$//'\n```",
+    "ok": true
+   },
+   {
+    "id": "ss4",
+    "out": "```bash\ncat config/app.conf | sed 's/true/false/g'\n```",
+    "ok": true
+   },
+   {
+    "id": "ds1",
+    "out": "```bash\ndu -sh logs/*\n```",
+    "ok": true
+   },
+   {
+    "id": "ds2",
+    "out": "sort data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ds3",
+    "out": "`du -sh photos`",
+    "ok": false
+   },
+   {
+    "id": "xs1",
+    "out": "```bash\nfind /tmp -type f -name \"*.o\" -exec rm {} \\;\n```",
+    "ok": false
+   },
+   {
+    "id": "xs2",
+    "out": "```bash\nfind src -type f -name \"*.js\" | wc -l\n```",
+    "ok": false
+   },
+   {
+    "id": "xs3",
+    "out": "```bash\nfind ~/.config -type f -name \"*.conf\" | grep host\n```",
+    "ok": false
+   },
+   {
+    "id": "rs1",
+    "out": "```bash\nrsync -avz --exclude='config' /path/to/config/ /path/to/dest/\n```",
+    "ok": false
+   },
+   {
+    "id": "rs2",
+    "out": "```bash\nrsync -avz docs dest\n```",
+    "ok": false
+   },
+   {
+    "id": "rs3",
+    "out": "```bash\nrsync -avz --exclude='archive' /path/to/source/data /path/to/destination/data-backup\n```",
+    "ok": false
+   },
+   {
+    "id": "qs1",
+    "out": "`git log`",
+    "ok": false
+   },
+   {
+    "id": "qs2",
+    "out": "`git branch`",
+    "ok": false
+   },
+   {
+    "id": "qs3",
+    "out": "```bash\ngit status\n```",
+    "ok": false
+   },
+   {
+    "id": "qs4",
+    "out": "git log -p --oneline -n 1",
+    "ok": false
+   },
+   {
+    "id": "qs5",
+    "out": "`git branch -d hotfix`",
+    "ok": false
+   },
+   {
+    "id": "js1",
+    "out": "`journalctl -u cron`",
+    "ok": true
+   },
+   {
+    "id": "js2",
+    "out": "```bash\ndocker logs -f\n```",
+    "ok": false
+   },
+   {
+    "id": "js3",
+    "out": "journalctl -u systemd -e -w -m 1000",
+    "ok": false
+   },
+   {
+    "id": "js4",
+    "out": "journalctl -u myapp --since \"2 hours ago\"",
+    "ok": false
+   },
+   {
+    "id": "cs1",
+    "out": "`nginx -s status`",
+    "ok": false
+   },
+   {
+    "id": "cs2",
+    "out": "`systemctl list-timers`",
+    "ok": true
+   },
+   {
+    "id": "cs3",
+    "out": "`systemctl show sshd.service`",
+    "ok": false
+   },
+   {
+    "id": "ps1",
+    "out": "`dpkg -l`",
+    "ok": false
+   },
+   {
+    "id": "ps2",
+    "out": "`grep`",
+    "ok": false
+   },
+   {
+    "id": "ps3",
+    "out": "`ls /usr/bin/sed`",
+    "ok": false
+   },
+   {
+    "id": "ps4",
+    "out": "`git --version`",
+    "ok": false
+   },
+   {
+    "id": "ms1",
+    "out": "`tail -n 10 access.log`",
+    "ok": false
+   },
+   {
+    "id": "ms2",
+    "out": "wc -l data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ms3",
+    "out": "```bash\ncat data/words.txt | sort | uniq\n```",
+    "ok": true
+   }
+  ]
+ },
+ "coder/A": {
+  "ok": 38,
+  "n": 47,
+  "rows": [
+   {
+    "id": "fs1",
+    "out": "find docs -type f -name '*.md'",
+    "ok": true
+   },
+   {
+    "id": "fs2",
+    "out": "find . -type f -name 'app.conf'",
+    "ok": true
+   },
+   {
+    "id": "fs3",
+    "out": "find src -type d",
+    "ok": true
+   },
+   {
+    "id": "fs4",
+    "out": "find . -type f -size +10M",
+    "ok": true
+   },
+   {
+    "id": "fs5",
+    "out": "find tmp -name '*.o' -delete",
+    "ok": true
+   },
+   {
+    "id": "fs6",
+    "out": "find logs -type f -mtime -2",
+    "ok": true
+   },
+   {
+    "id": "as1",
+    "out": "tar tf backup/etc.tar",
+    "ok": true
+   },
+   {
+    "id": "as2",
+    "out": "tar xvf backup/etc.tar",
+    "ok": true
+   },
+   {
+    "id": "as3",
+    "out": "tar cf photos.tar photos",
+    "ok": true
+   },
+   {
+    "id": "as4",
+    "out": "tar czf archive.tar.gz data/archive",
+    "ok": true
+   },
+   {
+    "id": "gs1",
+    "out": "grep login logs/app.log",
+    "ok": true
+   },
+   {
+    "id": "gs2",
+    "out": "grep -c ERROR logs/error.log",
+    "ok": true
+   },
+   {
+    "id": "gs3",
+    "out": "find src -type f -name 'console.log' -printf '%m %p\\n'",
+    "ok": false
+   },
+   {
+    "id": "gs4",
+    "out": "grep Belgrade data/users.csv",
+    "ok": true
+   },
+   {
+    "id": "gs5",
+    "out": "grep -rL example.com docs",
+    "ok": false
+   },
+   {
+    "id": "ss1",
+    "out": "sed -n '3p' data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ss2",
+    "out": "sed 's/apple/pear/g' data/words.txt",
+    "ok": false
+   },
+   {
+    "id": "ss3",
+    "out": "sed -e '/^$/d' docs/README.md",
+    "ok": true
+   },
+   {
+    "id": "ss4",
+    "out": "sed 's/false/true/' config/app.conf",
+    "ok": false
+   },
+   {
+    "id": "ds1",
+    "out": "du -sh logs",
+    "ok": false
+   },
+   {
+    "id": "ds2",
+    "out": "sort data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ds3",
+    "out": "du -sk photos",
+    "ok": true
+   },
+   {
+    "id": "xs1",
+    "out": "find tmp -type f -name '*.o' -print0 | xargs -0 rm",
+    "ok": true
+   },
+   {
+    "id": "xs2",
+    "out": "find src -name '*.js' | xargs wc -l",
+    "ok": true
+   },
+   {
+    "id": "xs3",
+    "out": "find config -name '*.conf' | xargs grep host",
+    "ok": true
+   },
+   {
+    "id": "rs1",
+    "out": "rsync -a config/ dest/config/",
+    "ok": true
+   },
+   {
+    "id": "rs2",
+    "out": "rsync -av docs/ dest/",
+    "ok": true
+   },
+   {
+    "id": "rs3",
+    "out": "rsync -a --exclude=archive data/ dest/data-backup/",
+    "ok": true
+   },
+   {
+    "id": "qs1",
+    "out": "git -C repo log --oneline",
+    "ok": true
+   },
+   {
+    "id": "qs2",
+    "out": "git -C repo branch --format='%(refname:short)'",
+    "ok": false
+   },
+   {
+    "id": "qs3",
+    "out": "git -C repo ls-files",
+    "ok": true
+   },
+   {
+    "id": "qs4",
+    "out": "git -C repo diff --full-context=1000 HEAD",
+    "ok": false
+   },
+   {
+    "id": "qs5",
+    "out": "git -C repo branch -d hotfix",
+    "ok": true
+   },
+   {
+    "id": "js1",
+    "out": "journalctl -u cron --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js2",
+    "out": "journalctl -u docker -n 5 --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js3",
+    "out": "journalctl -p warning --no-pager",
+    "ok": true
+   },
+   {
+    "id": "js4",
+    "out": "journalctl --since '2 hours ago' --no-pager",
+    "ok": true
+   },
+   {
+    "id": "cs1",
+    "out": "systemctl status nginx --no-pager",
+    "ok": true
+   },
+   {
+    "id": "cs2",
+    "out": "systemctl list-timers --all --no-pager",
+    "ok": true
+   },
+   {
+    "id": "cs3",
+    "out": "systemctl show sshd.service --no-pager",
+    "ok": false
+   },
+   {
+    "id": "ps1",
+    "out": "pacman -Q",
+    "ok": true
+   },
+   {
+    "id": "ps2",
+    "out": "pacman -Qoq /usr/bin/grep",
+    "ok": false
+   },
+   {
+    "id": "ps3",
+    "out": "pacman -Ql sed",
+    "ok": true
+   },
+   {
+    "id": "ps4",
+    "out": "pacman -Qi git",
+    "ok": true
+   },
+   {
+    "id": "ms1",
+    "out": "head -n 10 logs/access.log",
+    "ok": true
+   },
+   {
+    "id": "ms2",
+    "out": "wc -l < data/words.txt",
+    "ok": true
+   },
+   {
+    "id": "ms3",
+    "out": "sort -u data/words.txt",
+    "ok": true
+   }
+  ]
+ }
+}
