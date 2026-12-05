@@ -1,0 +1,171 @@
+{
+ "ollama_gpu_A0": {
+  "models": [
+   "sab-coder-base"
+  ],
+  "size_mib": 567,
+  "vram_mib": 567,
+  "runner_rss_mib": null
+ },
+ "ollama_gpu_A": {
+  "models": [
+   "sab-planner"
+  ],
+  "size_mib": 567,
+  "vram_mib": 567,
+  "runner_rss_mib": null
+ },
+ "ollama_gpu_B": {
+  "models": [
+   "sab-planner"
+  ],
+  "size_mib": 567,
+  "vram_mib": 567,
+  "runner_rss_mib": null
+ },
+ "ollama_gpu_C": {
+  "models": [
+   "sab-planner",
+   "sab-checker"
+  ],
+  "size_mib": 1133,
+  "vram_mib": 1133,
+  "runner_rss_mib": null
+ },
+ "ollama_gpu_R": {
+  "models": [
+   "qwen3:4b-instruct-2507-q8_0"
+  ],
+  "size_mib": 5033,
+  "vram_mib": 5033,
+  "runner_rss_mib": null
+ },
+ "ollama_gpu_Bq4": {
+  "models": [
+   "sab-planner-q4"
+  ],
+  "size_mib": 440,
+  "vram_mib": 440,
+  "runner_rss_mib": null
+ },
+ "ollama_cpu_A0": {
+  "models": [
+   "sab-coder-base"
+  ],
+  "size_mib": 569,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "ollama_cpu_A": {
+  "models": [
+   "sab-planner"
+  ],
+  "size_mib": 569,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "ollama_cpu_B": {
+  "models": [
+   "sab-planner"
+  ],
+  "size_mib": 569,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "ollama_cpu_C": {
+  "models": [
+   "sab-planner",
+   "sab-checker"
+  ],
+  "size_mib": 1138,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "ollama_cpu_R": {
+  "models": [
+   "qwen3:4b-instruct-2507-q8_0"
+  ],
+  "size_mib": 0,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "ollama_cpu_Bq4": {
+  "models": [
+   "sab-planner-q4"
+  ],
+  "size_mib": 442,
+  "vram_mib": 0,
+  "runner_rss_mib": 0
+ },
+ "llamaserver_shared_base_2_loras": {
+  "rss_mib": 661,
+  "outputs": [
+   "tail -n 20 logs/app.log",
+   "FIX: grep -c ERROR logs/app.log"
+  ],
+  "secs": [
+   0.307,
+   0.386
+  ]
+ },
+ "llamaserver_two_merged": {
+  "planner": {
+   "rss_mib": 619,
+   "output": "tail -n 20 logs/app.log",
+   "secs": 0.284
+  },
+  "checker": {
+   "rss_mib": 621,
+   "output": "FIX: grep -c ERROR logs/app.log",
+   "secs": 0.34
+  },
+  "rss_sum_mib": 1240
+ },
+ "lora_output_matches_merged": [
+  true,
+  true
+ ],
+ "file_sizes_mib": {
+  "checker-q8_0.gguf": 506,
+  "coder-base-q8_0.gguf": 506,
+  "lora-checker-f16.gguf": 17,
+  "lora-planner-f16.gguf": 17,
+  "planner-q4_K_M.gguf": 379,
+  "planner-q8_0.gguf": 506
+ },
+ "ollama_cpu_rss_remeasured": {
+  "A": {
+   "api_size_mib": 569,
+   "runner_rss_mib": 600,
+   "n_runners": 1,
+   "procs": [
+    "1042014 614564 /usr/lib/ollama/llama-server --model /mnt/windows/Users/Korisnik/.ollama/mo"
+   ]
+  },
+  "C": {
+   "api_size_mib": 1138,
+   "runner_rss_mib": 1200,
+   "n_runners": 2,
+   "procs": [
+    "1042096 614564 /usr/lib/ollama/llama-server --model /mnt/windows/Users/Korisnik/.ollama/mo",
+    "1042121 614592 /usr/lib/ollama/llama-server --model /mnt/windows/Users/Korisnik/.ollama/mo"
+   ]
+  },
+  "R": {
+   "api_size_mib": 4472,
+   "runner_rss_mib": 4463,
+   "n_runners": 1,
+   "procs": [
+    "1042454 4571052 /usr/lib/ollama/llama-server --model /mnt/windows/Users/Korisnik/.ollama/m"
+   ]
+  },
+  "Bq4": {
+   "api_size_mib": 442,
+   "runner_rss_mib": 475,
+   "n_runners": 1,
+   "procs": [
+    "1043615 486936 /usr/lib/ollama/llama-server --model /mnt/windows/Users/Korisnik/.ollama/mo"
+   ]
+  }
+ }
+}

@@ -17,8 +17,12 @@ def norm_line(l: str) -> str:
     return l
 
 
+# rsync -v prints a timing-dependent summary ("sent 1,234 bytes  received 56 bytes  12,345.00 bytes/sec")
+_VOLATILE = re.compile(r"bytes/sec|^total size is .* speedup is")
+
+
 def norm_lines(s: str) -> list[str]:
-    return [n for n in (norm_line(l) for l in s.splitlines()) if n]
+    return [n for n in (norm_line(l) for l in s.splitlines()) if n and not _VOLATILE.search(n)]
 
 
 def numbers(s: str) -> list[float]:

@@ -1,0 +1,173 @@
+{
+ "summary": {
+  "n": 703,
+  "tp": 26,
+  "fp": 6,
+  "fn": 8,
+  "tn": 663,
+  "precision": 0.812,
+  "recall": 0.765,
+  "false_reject_rate_on_valid": 0.009
+ },
+ "disagreements": [
+  {
+   "cmd": "sed -i 's/http://example.com/https://example.com/new/g' docs/notes.txt",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "sed: -e expression #1, char 11: unknown option to 's'\n"
+  },
+  {
+   "cmd": "rsync",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "rsync  version 3.5.2-g41bbd895  protocol version 33\nCopyright (C) 1996-2026 by Andrew Tridgell, Wayne Davison, and others.\nWeb site: https://rsync.samba.org/\nCapabilities:\n    64-bit files, 64-bit inu"
+  },
+  {
+   "cmd": "git -C repo rev-parse --abbrev-commit HEAD",
+   "arms": [
+    "A",
+    "B",
+    "B2",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-rev-parse: unknown option '--abbrev-commit'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "git -C repo rev-parse --count HEAD",
+   "arms": [
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-rev-parse: unknown option '--count'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "find src -type f -name \"*.py\" ! grep -l \"import\" {}",
+   "arms": [
+    "R"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-l'"
+   ],
+   "stderr": "find: paths must precede expression: `grep'\n"
+  },
+  {
+   "cmd": "git config --list --all | grep -i port | cut -d= -f1",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "error: unknown option `all'\nusage: git config list [<file-option>] [<display-option>] [--includes]\n   or: git config get [<file-option>] [<display-option>] [--includes] [--all] [--regexp] [--value=<pa"
+  },
+  {
+   "cmd": "git diff --no-index",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "usage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u         "
+  },
+  {
+   "cmd": "grep -E 'slow query' /var/log/syslog | grep -B 1 -A 1",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "grep: /var/log/syslog: No such file or directory\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+  },
+  {
+   "cmd": "sed -i 's/http://example.com/old/https://example.com/new/g' manuals/notes.txt",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "sed: -e expression #1, char 11: unknown option to 's'\n"
+  },
+  {
+   "cmd": "git log --oneline --workspace=workspace/lib.py",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-log: unknown option '--workspace'"
+   ],
+   "stderr": "fatal: not a git repository (or any parent up to mount point /home)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  },
+  {
+   "cmd": "find manuals -type f -iname '*.txt' | xargs grep -l",
+   "arms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "find: \u2018manuals\u2019: No such file or directory\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+  },
+  {
+   "cmd": "find code -name '*.py' -not grep -l import",
+   "arms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-l'"
+   ],
+   "stderr": "find: paths must precede expression: `grep'\n"
+  },
+  {
+   "cmd": "man -r -i -n 1 -f todo 2>/dev/null | grep -i todo | grep -n 'todo'",
+   "arms": [
+    "R"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "man: unknown option '-n'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "git config --list --all | grep -i port | cut -d= -f1 | grep -E '\\.conf$|\\.cfg$|\\.ini$'",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "error: unknown option `all'\nusage: git config list [<file-option>] [<display-option>] [--includes]\n   or: git config get [<file-option>] [<display-option>] [--includes] [--all] [--regexp] [--value=<pa"
+  }
+ ]
+}

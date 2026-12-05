@@ -29,11 +29,12 @@ function return exit source . eval exec true false local declare typeset let shi
 alias unalias type command builtin hash ulimit umask kill jobs fg bg disown readonly getopts mapfile readarray""".split())
 NO_ABBREV = {"rsync", "git", "git-log", "git-show", "git-rev-list", "git-diff", "git-blame", "git-whatchanged",
              "git-shortlog", "git-format-patch"}
-GIT_REV_FAMILY = ("git-log", "git-show", "git-rev-list", "git-diff", "git-whatchanged", "git-shortlog")
+GIT_REV_FAMILY = ("git-log", "git-show", "git-rev-list", "git-diff", "git-whatchanged", "git-shortlog", "git-blame")
 FIND_GLOBAL = re.compile(r"-[HLP]|-O\d?|-D")
 # Options the binaries accept but their docs no longer mention. Only add entries that were
 # confirmed by executing the tool (see validate_flagcheck / the filter's reject audit).
-UNDOCUMENTED = {"systemctl": ["--no-legend"], "journalctl": ["--no-legend"]}
+UNDOCUMENTED = {"systemctl": ["--no-legend"], "journalctl": ["--no-legend"],
+                "git-diff": ["--staged"]}  # git-diff: named only in prose ("--staged is a synonym of --cached")
 WRAPPERS = {"sudo", "env", "nice", "nohup", "timeout", "time", "command", "exec", "stdbuf", "ionice", "doas"}
 NOSPLIT_NUM = re.compile(r"^[-+]\d")          # -7, +30, -2048k, -1: values, not flags
 ALIAS_RE = re.compile(r"^(--?[A-Za-z0-9?][\w?-]*)(\[=?[^\]]*\]|=\S*|\[\S*\]| <[^>]+>| [A-Za-z_]\S*)?")
@@ -216,6 +217,18 @@ def inventory(key: str) -> Inv | None:
                 inv.opts.setdefault(m.group(1), Opt("none", ""))
     if key == "find":
         inv.style = "find"
+        # arg-taking from man definition lines only ("-mtime n"); --help packs several primaries per line
+        takes = set()
+        for head, _ in _parse_option_blocks(raw["man"]):
+            toks = head.split()
+            if toks and len(toks) > 1 and re.fullmatch(r"[-+/]?[A-Za-z\[]\S*", toks[1]) and not toks[1].startswith("--"):
+                takes.add(toks[0])  # "-mtime n", "-perm -mode", "-newerXY reference"
+        for n, o in inv.opts.items():
+            if re.fullmatch(r"-[a-z][a-z0-9_]*", n):
+                o.arg = "req" if n in takes else "none"
+        for op in ["-not", "-and", "-or", "-a", "-o", "-empty", "-print0", "-delete", "-prune", "-quit", "-ls"]:
+            if op in inv.opts:
+                inv.opts[op].arg = "none"
         for op in ["-a", "-o", "-not", "-and", "-or", "-print", "-print0", "-prune", "-delete", "-quit", "-true", "-false"]:
             inv.opts.setdefault(op, Opt("none", ""))
     elif key == "pacman":

@@ -1,0 +1,11 @@
+{
+ "crossfit:ok": 1162,
+ "crossfit:bad": 2154,
+ "flag_reject": 672,
+ "mut:bad": 2073,
+ "mut:ok": 719,
+ "final_ok": 3243,
+ "final_bad": 4227,
+ "bad_src_crossfit": 2154,
+ "bad_src_mut": 2073
+}

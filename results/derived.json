@@ -1,0 +1,84 @@
+{
+ "variant_A0": {
+  "orig": 17,
+  "variant": 13,
+  "n": 99,
+  "orig_only": 10,
+  "variant_only": 6,
+  "p": 0.4545
+ },
+ "variant_A": {
+  "orig": 68,
+  "variant": 57,
+  "n": 99,
+  "orig_only": 14,
+  "variant_only": 3,
+  "p": 0.0127
+ },
+ "variant_B": {
+  "orig": 70,
+  "variant": 58,
+  "n": 99,
+  "orig_only": 15,
+  "variant_only": 3,
+  "p": 0.0075
+ },
+ "variant_C": {
+  "orig": 68,
+  "variant": 61,
+  "n": 99,
+  "orig_only": 13,
+  "variant_only": 6,
+  "p": 0.1671
+ },
+ "variant_R": {
+  "orig": 50,
+  "variant": 35,
+  "n": 99,
+  "orig_only": 16,
+  "variant_only": 1,
+  "p": 0.0003
+ },
+ "cpu_A0": {
+  "identical_final": 36,
+  "n": 42,
+  "gpu_ok_same_subset": 8,
+  "cpu_ok": 6
+ },
+ "cpu_A": {
+  "identical_final": 36,
+  "n": 42,
+  "gpu_ok_same_subset": 29,
+  "cpu_ok": 26
+ },
+ "cpu_B": {
+  "identical_final": 36,
+  "n": 42,
+  "gpu_ok_same_subset": 30,
+  "cpu_ok": 27
+ },
+ "cpu_C": {
+  "identical_final": 33,
+  "n": 42,
+  "gpu_ok_same_subset": 29,
+  "cpu_ok": 28
+ },
+ "cpu_R": {
+  "identical_final": 39,
+  "n": 42,
+  "gpu_ok_same_subset": 26,
+  "cpu_ok": 26
+ },
+ "cpu_Bq4": {
+  "identical_final": 35,
+  "n": 42,
+  "gpu_ok_same_subset": 25,
+  "cpu_ok": 24
+ },
+ "prefix_checker_false_rejects_in_runs": {
+  "B": 2,
+  "C": 2,
+  "Bq4": 2,
+  "B2": 1
+ }
+}

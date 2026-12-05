@@ -1,0 +1,62 @@
+{
+ "du": {
+  "raw": 227,
+  "final": 153,
+  "kept_pct": 67
+ },
+ "find": {
+  "raw": 232,
+  "final": 151,
+  "kept_pct": 65
+ },
+ "git": {
+  "raw": 226,
+  "final": 128,
+  "kept_pct": 57
+ },
+ "grep": {
+  "raw": 227,
+  "final": 154,
+  "kept_pct": 68
+ },
+ "journalctl": {
+  "raw": 230,
+  "final": 155,
+  "kept_pct": 67
+ },
+ "pacman": {
+  "raw": 231,
+  "final": 122,
+  "kept_pct": 53
+ },
+ "rsync": {
+  "raw": 229,
+  "final": 190,
+  "kept_pct": 83
+ },
+ "sed": {
+  "raw": 229,
+  "final": 174,
+  "kept_pct": 76
+ },
+ "systemctl": {
+  "raw": 230,
+  "final": 112,
+  "kept_pct": 49
+ },
+ "tar": {
+  "raw": 227,
+  "final": 142,
+  "kept_pct": 63
+ },
+ "text": {
+  "raw": 227,
+  "final": 158,
+  "kept_pct": 70
+ },
+ "xargs": {
+  "raw": 229,
+  "final": 159,
+  "kept_pct": 69
+ }
+}

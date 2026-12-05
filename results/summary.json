@@ -1,0 +1,837 @@
+{
+ "heavy/runs/test_gpu.jsonl": {
+  "A0": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 21,
+   "rate": 0.168,
+   "ci95": [
+    0.113,
+    0.243
+   ],
+   "ok_named_tool": 20,
+   "rate_named_tool": 0.16,
+   "invented_flag_final": 9,
+   "invented_flag_rate": 0.072,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.062,
+   "lat_p95": 0.119,
+   "per_tool": {
+    "du": "1/9",
+    "find": "7/16",
+    "git": "0/14",
+    "grep": "2/14",
+    "journalctl": "1/10",
+    "pacman": "0/10",
+    "rsync": "1/8",
+    "sed": "1/10",
+    "systemctl": "3/6",
+    "tar": "3/10",
+    "text": "0/10",
+    "xargs": "2/8"
+   }
+  },
+  "A": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 86,
+   "rate": 0.688,
+   "ci95": [
+    0.602,
+    0.763
+   ],
+   "ok_named_tool": 81,
+   "rate_named_tool": 0.648,
+   "invented_flag_final": 6,
+   "invented_flag_rate": 0.048,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.05,
+   "lat_p95": 0.089,
+   "per_tool": {
+    "du": "4/9",
+    "find": "12/16",
+    "git": "9/14",
+    "grep": "9/14",
+    "journalctl": "7/10",
+    "pacman": "8/10",
+    "rsync": "6/8",
+    "sed": "7/10",
+    "systemctl": "3/6",
+    "tar": "7/10",
+    "text": "8/10",
+    "xargs": "6/8"
+   }
+  },
+  "B": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 89,
+   "rate": 0.712,
+   "ci95": [
+    0.627,
+    0.784
+   ],
+   "ok_named_tool": 84,
+   "rate_named_tool": 0.672,
+   "invented_flag_final": 2,
+   "invented_flag_rate": 0.016,
+   "warn": 2,
+   "mean_calls": 1.06,
+   "lat_p50": 0.053,
+   "lat_p95": 0.095,
+   "per_tool": {
+    "du": "4/9",
+    "find": "12/16",
+    "git": "10/14",
+    "grep": "9/14",
+    "journalctl": "7/10",
+    "pacman": "8/10",
+    "rsync": "6/8",
+    "sed": "7/10",
+    "systemctl": "4/6",
+    "tar": "8/10",
+    "text": "8/10",
+    "xargs": "6/8"
+   },
+   "flag_rejected_any": 6,
+   "flag_rejected_then_ok": 3
+  },
+  "C": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 85,
+   "rate": 0.68,
+   "ci95": [
+    0.594,
+    0.755
+   ],
+   "ok_named_tool": 82,
+   "rate_named_tool": 0.656,
+   "invented_flag_final": 2,
+   "invented_flag_rate": 0.016,
+   "warn": 5,
+   "mean_calls": 2.1,
+   "lat_p50": 0.099,
+   "lat_p95": 0.216,
+   "per_tool": {
+    "du": "4/9",
+    "find": "10/16",
+    "git": "10/14",
+    "grep": "9/14",
+    "journalctl": "7/10",
+    "pacman": "6/10",
+    "rsync": "5/8",
+    "sed": "9/10",
+    "systemctl": "4/6",
+    "tar": "7/10",
+    "text": "8/10",
+    "xargs": "6/8"
+   },
+   "flag_rejected_any": 7,
+   "flag_rejected_then_ok": 4
+  },
+  "R": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 67,
+   "rate": 0.536,
+   "ci95": [
+    0.449,
+    0.621
+   ],
+   "ok_named_tool": 63,
+   "rate_named_tool": 0.504,
+   "invented_flag_final": 4,
+   "invented_flag_rate": 0.032,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.304,
+   "lat_p95": 0.657,
+   "per_tool": {
+    "du": "3/9",
+    "find": "12/16",
+    "git": "0/14",
+    "grep": "6/14",
+    "journalctl": "5/10",
+    "pacman": "7/10",
+    "rsync": "5/8",
+    "sed": "7/10",
+    "systemctl": "5/6",
+    "tar": "9/10",
+    "text": "4/10",
+    "xargs": "4/8"
+   }
+  },
+  "Bq4": {
+   "quant": "q4_K_M",
+   "n": 125,
+   "ok": 82,
+   "rate": 0.656,
+   "ci95": [
+    0.569,
+    0.734
+   ],
+   "ok_named_tool": 77,
+   "rate_named_tool": 0.616,
+   "invented_flag_final": 2,
+   "invented_flag_rate": 0.016,
+   "warn": 2,
+   "mean_calls": 1.05,
+   "lat_p50": 0.05,
+   "lat_p95": 0.096,
+   "per_tool": {
+    "du": "4/9",
+    "find": "12/16",
+    "git": "9/14",
+    "grep": "8/14",
+    "journalctl": "7/10",
+    "pacman": "7/10",
+    "rsync": "5/8",
+    "sed": "6/10",
+    "systemctl": "3/6",
+    "tar": "8/10",
+    "text": "6/10",
+    "xargs": "7/8"
+   },
+   "flag_rejected_any": 4,
+   "flag_rejected_then_ok": 2
+  },
+  "B2": {
+   "quant": "q8_0",
+   "n": 125,
+   "ok": 88,
+   "rate": 0.704,
+   "ci95": [
+    0.619,
+    0.777
+   ],
+   "ok_named_tool": 83,
+   "rate_named_tool": 0.664,
+   "invented_flag_final": 3,
+   "invented_flag_rate": 0.024,
+   "warn": 3,
+   "mean_calls": 1.07,
+   "lat_p50": 0.053,
+   "lat_p95": 0.125,
+   "per_tool": {
+    "du": "4/9",
+    "find": "12/16",
+    "git": "10/14",
+    "grep": "9/14",
+    "journalctl": "7/10",
+    "pacman": "8/10",
+    "rsync": "6/8",
+    "sed": "7/10",
+    "systemctl": "3/6",
+    "tar": "8/10",
+    "text": "8/10",
+    "xargs": "6/8"
+   }
+  },
+  "paired": {
+   "B_vs_B2": {
+    "x_only": 1,
+    "y_only": 0,
+    "p_mcnemar": 1.0
+   },
+   "B_vs_Bq4": {
+    "x_only": 12,
+    "y_only": 5,
+    "p_mcnemar": 0.1435
+   },
+   "A0_vs_A": {
+    "x_only": 5,
+    "y_only": 70,
+    "p_mcnemar": 0.0
+   },
+   "A_vs_B": {
+    "x_only": 0,
+    "y_only": 3,
+    "p_mcnemar": 0.25
+   },
+   "B_vs_C": {
+    "x_only": 11,
+    "y_only": 7,
+    "p_mcnemar": 0.4807
+   },
+   "A_vs_C": {
+    "x_only": 11,
+    "y_only": 10,
+    "p_mcnemar": 1.0
+   },
+   "C_vs_R": {
+    "x_only": 33,
+    "y_only": 15,
+    "p_mcnemar": 0.0133
+   },
+   "B_vs_R": {
+    "x_only": 35,
+    "y_only": 13,
+    "p_mcnemar": 0.0021
+   },
+   "A_vs_R": {
+    "x_only": 34,
+    "y_only": 15,
+    "p_mcnemar": 0.0094
+   }
+  },
+  "checker_model": {
+   "good_approve": 47,
+   "good_fix": 43,
+   "bad_approve": 9,
+   "bad_fix": 26,
+   "draft_good_fix_ok": 29,
+   "draft_good_fix_wrong": 14,
+   "draft_bad_fix_wrong": 19,
+   "draft_bad_fix_ok": 7,
+   "false_reject_rate": 0.478,
+   "false_approve_rate": 0.257,
+   "judged": 125
+  },
+  "taxonomy": {
+   "A": {
+    "wrong-semantics": 31,
+    "invented-option": 5,
+    "wrong-tool": 3
+   },
+   "B": {
+    "wrong-semantics": 31,
+    "invented-option": 2,
+    "wrong-tool": 3
+   },
+   "C": {
+    "wrong-semantics": 35,
+    "invented-option": 2,
+    "wrong-tool": 3
+   },
+   "R": {
+    "wrong-semantics": 45,
+    "wrong-tool": 8,
+    "invented-option": 4,
+    "bad-option-value": 1
+   },
+   "A0": {
+    "wrong-tool": 25,
+    "wrong-semantics": 71,
+    "syntax-quoting": 2,
+    "invented-option": 6
+   }
+  }
+ },
+ "heavy/runs/variant_gpu.jsonl": {
+  "A0": {
+   "quant": "q8_0",
+   "n": 99,
+   "ok": 13,
+   "rate": 0.131,
+   "ci95": [
+    0.078,
+    0.212
+   ],
+   "ok_named_tool": 11,
+   "rate_named_tool": 0.111,
+   "invented_flag_final": 6,
+   "invented_flag_rate": 0.061,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.067,
+   "lat_p95": 0.137,
+   "per_tool": {
+    "du": "1/9",
+    "find": "6/16",
+    "git": "0/14",
+    "grep": "1/14",
+    "rsync": "0/8",
+    "sed": "2/10",
+    "tar": "0/10",
+    "text": "0/10",
+    "xargs": "3/8"
+   }
+  },
+  "A": {
+   "quant": "q8_0",
+   "n": 99,
+   "ok": 57,
+   "rate": 0.576,
+   "ci95": [
+    0.477,
+    0.668
+   ],
+   "ok_named_tool": 56,
+   "rate_named_tool": 0.566,
+   "invented_flag_final": 5,
+   "invented_flag_rate": 0.051,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.056,
+   "lat_p95": 0.098,
+   "per_tool": {
+    "du": "4/9",
+    "find": "11/16",
+    "git": "9/14",
+    "grep": "5/14",
+    "rsync": "4/8",
+    "sed": "6/10",
+    "tar": "6/10",
+    "text": "7/10",
+    "xargs": "5/8"
+   }
+  },
+  "B": {
+   "quant": "q8_0",
+   "n": 99,
+   "ok": 58,
+   "rate": 0.586,
+   "ci95": [
+    0.487,
+    0.678
+   ],
+   "ok_named_tool": 57,
+   "rate_named_tool": 0.576,
+   "invented_flag_final": 3,
+   "invented_flag_rate": 0.03,
+   "warn": 3,
+   "mean_calls": 1.08,
+   "lat_p50": 0.057,
+   "lat_p95": 0.131,
+   "per_tool": {
+    "du": "4/9",
+    "find": "11/16",
+    "git": "10/14",
+    "grep": "5/14",
+    "rsync": "4/8",
+    "sed": "6/10",
+    "tar": "6/10",
+    "text": "7/10",
+    "xargs": "5/8"
+   },
+   "flag_rejected_any": 5,
+   "flag_rejected_then_ok": 1
+  },
+  "C": {
+   "quant": "q8_0",
+   "n": 99,
+   "ok": 61,
+   "rate": 0.616,
+   "ci95": [
+    0.518,
+    0.706
+   ],
+   "ok_named_tool": 59,
+   "rate_named_tool": 0.596,
+   "invented_flag_final": 3,
+   "invented_flag_rate": 0.03,
+   "warn": 4,
+   "mean_calls": 2.09,
+   "lat_p50": 0.102,
+   "lat_p95": 0.222,
+   "per_tool": {
+    "du": "5/9",
+    "find": "11/16",
+    "git": "11/14",
+    "grep": "6/14",
+    "rsync": "4/8",
+    "sed": "8/10",
+    "tar": "5/10",
+    "text": "6/10",
+    "xargs": "5/8"
+   },
+   "flag_rejected_any": 5,
+   "flag_rejected_then_ok": 1
+  },
+  "R": {
+   "quant": "q8_0",
+   "n": 99,
+   "ok": 35,
+   "rate": 0.354,
+   "ci95": [
+    0.266,
+    0.452
+   ],
+   "ok_named_tool": 33,
+   "rate_named_tool": 0.333,
+   "invented_flag_final": 3,
+   "invented_flag_rate": 0.03,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.312,
+   "lat_p95": 0.756,
+   "per_tool": {
+    "du": "1/9",
+    "find": "11/16",
+    "git": "0/14",
+    "grep": "1/14",
+    "rsync": "3/8",
+    "sed": "6/10",
+    "tar": "6/10",
+    "text": "2/10",
+    "xargs": "5/8"
+   }
+  },
+  "paired": {
+   "A0_vs_A": {
+    "x_only": 1,
+    "y_only": 45,
+    "p_mcnemar": 0.0
+   },
+   "A_vs_B": {
+    "x_only": 0,
+    "y_only": 1,
+    "p_mcnemar": 1.0
+   },
+   "B_vs_C": {
+    "x_only": 3,
+    "y_only": 6,
+    "p_mcnemar": 0.5078
+   },
+   "A_vs_C": {
+    "x_only": 3,
+    "y_only": 7,
+    "p_mcnemar": 0.3438
+   },
+   "C_vs_R": {
+    "x_only": 39,
+    "y_only": 13,
+    "p_mcnemar": 0.0004
+   },
+   "B_vs_R": {
+    "x_only": 36,
+    "y_only": 13,
+    "p_mcnemar": 0.0014
+   },
+   "A_vs_R": {
+    "x_only": 35,
+    "y_only": 13,
+    "p_mcnemar": 0.0021
+   }
+  },
+  "checker_model": {
+   "good_approve": 33,
+   "bad_approve": 14,
+   "good_fix": 25,
+   "bad_fix": 26,
+   "draft_good_fix_ok": 22,
+   "draft_good_fix_wrong": 3,
+   "draft_bad_fix_ok": 6,
+   "draft_bad_fix_wrong": 20,
+   "false_reject_rate": 0.431,
+   "false_approve_rate": 0.35,
+   "judged": 98
+  },
+  "taxonomy": {
+   "A": {
+    "wrong-semantics": 34,
+    "invented-option": 4,
+    "bad-option-value": 1,
+    "wrong-tool": 3
+   },
+   "B": {
+    "wrong-semantics": 34,
+    "bad-option-value": 1,
+    "wrong-tool": 3,
+    "invented-option": 3
+   },
+   "C": {
+    "wrong-semantics": 34,
+    "invented-option": 3,
+    "wrong-tool": 1
+   },
+   "R": {
+    "syntax-quoting": 1,
+    "wrong-semantics": 52,
+    "wrong-tool": 8,
+    "invented-option": 2,
+    "bad-option-value": 1
+   },
+   "A0": {
+    "wrong-semantics": 61,
+    "wrong-tool": 20,
+    "invented-option": 2,
+    "bad-option-value": 1,
+    "syntax-quoting": 2
+   }
+  }
+ },
+ "heavy/runs/test_cpu.jsonl": {
+  "A0": {
+   "quant": "q8_0",
+   "n": 42,
+   "ok": 6,
+   "rate": 0.143,
+   "ci95": [
+    0.067,
+    0.278
+   ],
+   "ok_named_tool": 6,
+   "rate_named_tool": 0.143,
+   "invented_flag_final": 4,
+   "invented_flag_rate": 0.095,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.307,
+   "lat_p95": 0.514,
+   "per_tool": {
+    "du": "1/3",
+    "find": "2/6",
+    "git": "0/5",
+    "grep": "2/5",
+    "journalctl": "0/3",
+    "pacman": "0/4",
+    "rsync": "0/2",
+    "sed": "0/3",
+    "systemctl": "1/2",
+    "tar": "0/3",
+    "text": "0/3",
+    "xargs": "0/3"
+   }
+  },
+  "A": {
+   "quant": "q8_0",
+   "n": 42,
+   "ok": 26,
+   "rate": 0.619,
+   "ci95": [
+    0.468,
+    0.75
+   ],
+   "ok_named_tool": 25,
+   "rate_named_tool": 0.595,
+   "invented_flag_final": 3,
+   "invented_flag_rate": 0.071,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 0.248,
+   "lat_p95": 0.462,
+   "per_tool": {
+    "du": "1/3",
+    "find": "5/6",
+    "git": "3/5",
+    "grep": "3/5",
+    "journalctl": "1/3",
+    "pacman": "3/4",
+    "rsync": "2/2",
+    "sed": "2/3",
+    "systemctl": "1/2",
+    "tar": "3/3",
+    "text": "2/3",
+    "xargs": "0/3"
+   }
+  },
+  "B": {
+   "quant": "q8_0",
+   "n": 42,
+   "ok": 27,
+   "rate": 0.643,
+   "ci95": [
+    0.492,
+    0.77
+   ],
+   "ok_named_tool": 26,
+   "rate_named_tool": 0.619,
+   "invented_flag_final": 1,
+   "invented_flag_rate": 0.024,
+   "warn": 1,
+   "mean_calls": 1.1,
+   "lat_p50": 0.25,
+   "lat_p95": 0.444,
+   "per_tool": {
+    "du": "1/3",
+    "find": "5/6",
+    "git": "3/5",
+    "grep": "3/5",
+    "journalctl": "1/3",
+    "pacman": "3/4",
+    "rsync": "2/2",
+    "sed": "2/3",
+    "systemctl": "2/2",
+    "tar": "3/3",
+    "text": "2/3",
+    "xargs": "0/3"
+   },
+   "flag_rejected_any": 3,
+   "flag_rejected_then_ok": 1
+  },
+  "C": {
+   "quant": "q8_0",
+   "n": 42,
+   "ok": 28,
+   "rate": 0.667,
+   "ci95": [
+    0.516,
+    0.79
+   ],
+   "ok_named_tool": 27,
+   "rate_named_tool": 0.643,
+   "invented_flag_final": 1,
+   "invented_flag_rate": 0.024,
+   "warn": 2,
+   "mean_calls": 2.12,
+   "lat_p50": 0.99,
+   "lat_p95": 2.055,
+   "per_tool": {
+    "du": "2/3",
+    "find": "4/6",
+    "git": "3/5",
+    "grep": "3/5",
+    "journalctl": "2/3",
+    "pacman": "3/4",
+    "rsync": "2/2",
+    "sed": "3/3",
+    "systemctl": "2/2",
+    "tar": "2/3",
+    "text": "2/3",
+    "xargs": "0/3"
+   },
+   "flag_rejected_any": 3,
+   "flag_rejected_then_ok": 1
+  },
+  "R": {
+   "quant": "q8_0",
+   "n": 42,
+   "ok": 26,
+   "rate": 0.619,
+   "ci95": [
+    0.468,
+    0.75
+   ],
+   "ok_named_tool": 25,
+   "rate_named_tool": 0.595,
+   "invented_flag_final": 1,
+   "invented_flag_rate": 0.024,
+   "warn": 0,
+   "mean_calls": 1.0,
+   "lat_p50": 11.628,
+   "lat_p95": 16.043,
+   "per_tool": {
+    "du": "1/3",
+    "find": "6/6",
+    "git": "0/5",
+    "grep": "2/5",
+    "journalctl": "1/3",
+    "pacman": "4/4",
+    "rsync": "2/2",
+    "sed": "3/3",
+    "systemctl": "2/2",
+    "tar": "3/3",
+    "text": "1/3",
+    "xargs": "1/3"
+   }
+  },
+  "Bq4": {
+   "quant": "q4_K_M",
+   "n": 42,
+   "ok": 24,
+   "rate": 0.571,
+   "ci95": [
+    0.422,
+    0.709
+   ],
+   "ok_named_tool": 23,
+   "rate_named_tool": 0.548,
+   "invented_flag_final": 1,
+   "invented_flag_rate": 0.024,
+   "warn": 1,
+   "mean_calls": 1.05,
+   "lat_p50": 0.222,
+   "lat_p95": 0.398,
+   "per_tool": {
+    "du": "1/3",
+    "find": "4/6",
+    "git": "2/5",
+    "grep": "4/5",
+    "journalctl": "1/3",
+    "pacman": "2/4",
+    "rsync": "2/2",
+    "sed": "2/3",
+    "systemctl": "1/2",
+    "tar": "3/3",
+    "text": "1/3",
+    "xargs": "1/3"
+   },
+   "flag_rejected_any": 1,
+   "flag_rejected_then_ok": 0
+  },
+  "paired": {
+   "B_vs_Bq4": {
+    "x_only": 6,
+    "y_only": 3,
+    "p_mcnemar": 0.5078
+   },
+   "A0_vs_A": {
+    "x_only": 2,
+    "y_only": 22,
+    "p_mcnemar": 0.0
+   },
+   "A_vs_B": {
+    "x_only": 0,
+    "y_only": 1,
+    "p_mcnemar": 1.0
+   },
+   "B_vs_C": {
+    "x_only": 2,
+    "y_only": 3,
+    "p_mcnemar": 1.0
+   },
+   "A_vs_C": {
+    "x_only": 2,
+    "y_only": 4,
+    "p_mcnemar": 0.6875
+   },
+   "C_vs_R": {
+    "x_only": 8,
+    "y_only": 6,
+    "p_mcnemar": 0.7905
+   },
+   "B_vs_R": {
+    "x_only": 7,
+    "y_only": 6,
+    "p_mcnemar": 1.0
+   },
+   "A_vs_R": {
+    "x_only": 7,
+    "y_only": 7,
+    "p_mcnemar": 1.0
+   }
+  },
+  "checker_model": {
+   "good_approve": 15,
+   "good_fix": 12,
+   "bad_fix": 13,
+   "bad_approve": 2,
+   "draft_good_fix_wrong": 2,
+   "draft_good_fix_ok": 10,
+   "draft_bad_fix_wrong": 10,
+   "draft_bad_fix_ok": 3,
+   "false_reject_rate": 0.444,
+   "false_approve_rate": 0.133,
+   "judged": 42
+  },
+  "taxonomy": {
+   "A": {
+    "invented-option": 3,
+    "wrong-semantics": 13
+   },
+   "B": {
+    "invented-option": 1,
+    "wrong-semantics": 14
+   },
+   "C": {
+    "wrong-semantics": 13,
+    "invented-option": 1
+   },
+   "R": {
+    "wrong-semantics": 14,
+    "bad-option-value": 1,
+    "invented-option": 1
+   },
+   "A0": {
+    "wrong-tool": 10,
+    "wrong-semantics": 22,
+    "syntax-quoting": 1,
+    "invented-option": 3
+   }
+  }
+ }
+}

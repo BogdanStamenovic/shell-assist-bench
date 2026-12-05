@@ -1,0 +1,311 @@
+{
+ "summary": {
+  "n": 703,
+  "tp": 21,
+  "fp": 17,
+  "fn": 8,
+  "tn": 657,
+  "precision": 0.553,
+  "recall": 0.724,
+  "false_reject_rate_on_valid": 0.0252
+ },
+ "disagreements": [
+  {
+   "cmd": "grep -r \"todo\" --include=\"*.txt\" --include=\"*.md\" --include=\"*.rst\" --include=\"*.mdown\" --include=\"*.html\" --include=\"*.xml\" --include=\"*.js\" --include=\"*.css\" --include=\"*.png\" --include=\"*.jpg\" --include=\"*.jpeg\" --include=\"*.gif\" --include=\"*.bmp\" --include=\"*.ico\" --include=\"*.svg\" --include=\"*.ttf\" --include=\"*.otf\" --include=\"*.woff\" --include=\"*.woff2\" --include=\"*.eot\" --include=\"*.ttc\" --include=\"*.otf\" --include=\"*.woff\" --include=\"*.woff2",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "parse error: unexpected EOF while looking for matching '\"' (position 453)"
+   ],
+   "stderr": "bash: -c: line 1: unexpected EOF while looking for matching `\"'\n"
+  },
+  {
+   "cmd": "find src -type f -name \"*.py\" -not -exec grep -q \"import\" {} \\;",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-q'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "sed -i 's/http://example.com/https://example.com/new/g' docs/notes.txt",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "sed: -e expression #1, char 11: unknown option to 's'\n"
+  },
+  {
+   "cmd": "for file in docs/*.txt; do",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "parse error: unexpected EOF (position 26)"
+   ],
+   "stderr": "bash: -c: line 2: syntax error: unexpected end of file from `for' command on line 1\n"
+  },
+  {
+   "cmd": "rsync",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "rsync  version 3.5.2-g41bbd895  protocol version 33\nCopyright (C) 1996-2026 by Andrew Tridgell, Wayne Davison, and others.\nWeb site: https://rsync.samba.org/\nCapabilities:\n    64-bit files, 64-bit inu"
+  },
+  {
+   "cmd": "git -C repo diff --staged",
+   "arms": [
+    "A",
+    "B",
+    "B2",
+    "Bq4",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-diff: unknown option '--staged'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "git -C repo rev-parse --abbrev-commit HEAD",
+   "arms": [
+    "A",
+    "B",
+    "B2",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-rev-parse: unknown option '--abbrev-commit'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "git -C repo rev-parse --count HEAD",
+   "arms": [
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-rev-parse: unknown option '--count'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "find src -type f -name \"*.py\" ! grep -l \"import\" {}",
+   "arms": [
+    "R"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-l'"
+   ],
+   "stderr": "find: paths must precede expression: `grep'\n"
+  },
+  {
+   "cmd": "git config --list --all | grep -i port | cut -d= -f1",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "error: unknown option `all'\nusage: git config list [<file-option>] [<display-option>] [--includes]\n   or: git config get [<file-option>] [<display-option>] [--includes] [--all] [--regexp] [--value=<pa"
+  },
+  {
+   "cmd": "git diff --no-index",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "usage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u         "
+  },
+  {
+   "cmd": "git -C repo blame --show-signature README.md",
+   "arms": [
+    "Bq4"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-blame: unknown option '--show-signature'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "find . -type d -empty -exec rm -rf {} \\;",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-rf'"
+   ],
+   "stderr": "find: \u2018./repo/.git/objects/info\u2019: No such file or directory\nfind: \u2018./repo/.git/objects/pack\u2019: No such file or directory\nfind: \u2018./photos/empty_dir\u2019: No such file or directory\n"
+  },
+  {
+   "cmd": "grep -E 'slow query' /var/log/syslog | grep -B 1 -A 1",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "grep: /var/log/syslog: No such file or directory\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+  },
+  {
+   "cmd": "find . -type f -name \"*.py\" -not -exec grep -q \"import\" {} \\;",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-q'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "sed -i 's/http://example.com/old/https://example.com/new/g' manuals/notes.txt",
+   "arms": [
+    "A0"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "sed: -e expression #1, char 11: unknown option to 's'\n"
+  },
+  {
+   "cmd": "for file in manuals/*.txt; do",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "parse error: unexpected EOF (position 26)"
+   ],
+   "stderr": "bash: -c: line 2: syntax error: unexpected end of file from `for' command on line 1\n"
+  },
+  {
+   "cmd": "git log --oneline --workspace=workspace/lib.py",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-log: unknown option '--workspace'"
+   ],
+   "stderr": "fatal: not a git repository (or any parent up to mount point /home)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n"
+  },
+  {
+   "cmd": "grep -oP '\\d{3} \\d{2} \\d{2} \\d{4} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{2} \\d{",
+   "arms": [
+    "A0"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "parse error: unexpected EOF while looking for matching \"'\" (position 193)"
+   ],
+   "stderr": "bash: -c: line 1: unexpected EOF while looking for matching `''\n"
+  },
+  {
+   "cmd": "find manuals -type f -iname '*.txt' | xargs grep -l",
+   "arms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "find: \u2018manuals\u2019: No such file or directory\nUsage: grep [OPTION]... PATTERNS [FILE]...\nTry 'grep --help' for more information.\n"
+  },
+  {
+   "cmd": "find code -name '*.py' -not grep -l import",
+   "arms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "find: unknown primary/option '-l'"
+   ],
+   "stderr": "find: paths must precede expression: `grep'\n"
+  },
+  {
+   "cmd": "git -C workspace diff --staged",
+   "arms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "git-diff: unknown option '--staged'"
+   ],
+   "stderr": "fatal: cannot change to 'workspace': No such file or directory\n"
+  },
+  {
+   "cmd": "find manuals -type f -name \"*.txt\" -o -name \"*.*txt\" -o -name \"*.*.txt\" -o -name \"*.*.*.txt\" -o -name \"*.*.*.*.txt\" -o -name \"*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.*.*.*.*.txt\" -o -name \"*.*.*.*.*.*.*.*.*.*.*.txt\" -o -name \"*.*.*",
+   "arms": [
+    "R"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "parse error: unexpected EOF while looking for matching '\"' (position 348)"
+   ],
+   "stderr": "bash: -c: line 1: unexpected EOF while looking for matching `\"'\n"
+  },
+  {
+   "cmd": "man -r -i -n 1 -f todo 2>/dev/null | grep -i todo | grep -n 'todo'",
+   "arms": [
+    "R"
+   ],
+   "flagged": true,
+   "truth_bad": false,
+   "issues": [
+    "man: unknown option '-n'"
+   ],
+   "stderr": ""
+  },
+  {
+   "cmd": "git config --list --all | grep -i port | cut -d= -f1 | grep -E '\\.conf$|\\.cfg$|\\.ini$'",
+   "arms": [
+    "R"
+   ],
+   "flagged": false,
+   "truth_bad": true,
+   "issues": [],
+   "stderr": "error: unknown option `all'\nusage: git config list [<file-option>] [<display-option>] [--includes]\n   or: git config get [<file-option>] [<display-option>] [--includes] [--all] [--regexp] [--value=<pa"
+  }
+ ]
+}
