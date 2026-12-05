@@ -20,7 +20,9 @@ def t(id, tool, request, refs, mode="set", check="", setup=""):
 t("u01", "find", "List all my log files.", ["find logs -type f", "ls logs"], )
 t("u02", "grep", "Show the lines with ERROR in the application log.", "grep ERROR logs/app.log")
 t("u03", "find", "Which of my pictures are PNGs?", ["find photos -name '*.png'", "ls photos/*.png"])
-t("u04", "du", "How much space do my photos take up in total?", ["du -sh photos", "du -s photos"], mode="num")
+# u04 was mode="num", which cannot read "252K" (numbers() takes purely numeric tokens), so the
+# verbatim reference failed itself. Fixed after the first v2 run; both runs rescored (see REPORT).
+t("u04", "du", "How much space do my photos take up in total?", ["du -sh photos", "du -s photos", "du -sb photos"])
 t("u05", "text", "How many users are in the users spreadsheet, not counting the header?",
   "tail -n +2 data/users.csv | wc -l", mode="num")
 t("u06", "text", "Print just the names from the user list.", "cut -d, -f2 data/users.csv | tail -n +2")

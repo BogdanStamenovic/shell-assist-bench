@@ -1,7 +1,7 @@
 {"id": "u01", "split": "unnamed", "tool": "find", "request": "List all my log files.", "refs": ["find logs -type f", "ls logs"], "mode": "set", "check": "", "setup": "", "also_state": false}
 {"id": "u02", "split": "unnamed", "tool": "grep", "request": "Show the lines with ERROR in the application log.", "refs": ["grep ERROR logs/app.log"], "mode": "set", "check": "", "setup": "", "also_state": false}
 {"id": "u03", "split": "unnamed", "tool": "find", "request": "Which of my pictures are PNGs?", "refs": ["find photos -name '*.png'", "ls photos/*.png"], "mode": "set", "check": "", "setup": "", "also_state": false}
-{"id": "u04", "split": "unnamed", "tool": "du", "request": "How much space do my photos take up in total?", "refs": ["du -sh photos", "du -s photos"], "mode": "num", "check": "", "setup": "", "also_state": false}
+{"id": "u04", "split": "unnamed", "tool": "du", "request": "How much space do my photos take up in total?", "refs": ["du -sh photos", "du -s photos", "du -sb photos"], "mode": "set", "check": "", "setup": "", "also_state": false}
 {"id": "u05", "split": "unnamed", "tool": "text", "request": "How many users are in the users spreadsheet, not counting the header?", "refs": ["tail -n +2 data/users.csv | wc -l"], "mode": "num", "check": "", "setup": "", "also_state": false}
 {"id": "u06", "split": "unnamed", "tool": "text", "request": "Print just the names from the user list.", "refs": ["cut -d, -f2 data/users.csv | tail -n +2"], "mode": "set", "check": "", "setup": "", "also_state": false}
 {"id": "u07", "split": "unnamed", "tool": "tar", "request": "What's inside the project backup archive?", "refs": ["tar tzf backup/project.tar.gz"], "mode": "set", "check": "", "setup": "", "also_state": false}

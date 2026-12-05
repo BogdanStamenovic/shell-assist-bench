@@ -343,6 +343,64 @@ On disk: q8_0 GGUF 506 MiB, q4_K_M 379 MiB, each LoRA as an f16 GGUF 17 MiB. Oll
 use LoRA adapters ("LoRA adapters are no longer supported"), which is why arm C ran as two merged
 models, and the shared-base number comes from llama-server.
 
+## Phase 2: the current directory in the prompt, harder data (2026-12-05)
+
+Done for [nl2cmd](https://github.com/BogdanStamenovic/nl2cmd), which ships the planner as a zsh widget.
+Two changes, trained and evaluated together:
+
+1. **Prompt v2** (`sab/prompts.py: planner_prompt_v2`) adds `Current directory: ~` and a breadth-first
+   listing: the top level, then at most 8 entries per directory, 64 entries total, hidden entries left out.
+   On the fixture this makes the prompt about 320 tokens instead of about 70.
+2. **More, harder data** (`sab/datagen2.py`, `sab/filter2.py`): 33 batches. 9 ask for requests that
+   do not name their path ("my logs", "the user spreadsheet"); 24 aim at the failure taxonomy above
+   (list vs extract, in place, before vs after, exact output, multi-tool). Each batch was answered three
+   times independently (99 keyless `claude -p --model sonnet` calls). A request is kept when **2 of 3**
+   answers give the same execution result. Phase 1 required both of 2 to agree, which skewed the data easy.
+   Funnel: 1344 raw, 296 duplicates (including against phase-1 data), 58 failed to execute or were empty,
+   42 had no majority, 1 failed the flag checker, 36 were dropped for leakage against test, variant and
+   unnamed (command equal to a reference, or bge-m3 cosine of 0.90 or more), **911 kept**: 756 where all 3
+   agreed, 155 on a 2-of-3 majority. Of the kept pairs, 682 are hard and 249 unnamed-path.
+3. **Augmentation** (`sab/ctx.py`): half of all training rows (phase 1 + 2, 2709 pairs) get their
+   top-level directories renamed consistently in the request, command and listing, from a pool that
+   shares no name with the variant fixture. Distractor entries (`Downloads/`, `go.mod`, ...) and a
+   different cwd are mixed in too, so the model has to read the listing rather than memorise the fixture.
+   363 retry-format rows bring the total to 3072. Same LoRA recipe as phase 1, maxlen 640, 19 min on the 4060.
+
+**New held-out set, `unnamed` (30 tasks, `sab/tasks_unnamed.py`).** Written by hand before any phase-2
+data was generated, and never shown to the generator. No request names its path ("What port is the app
+configured to use?", "Pack up all my docs into docs.tar.gz in the backups folder"). Scored like the test
+set, with the fixture's listing in the prompt.
+
+| Set | B (v1, no listing) | Bv2 (listing) | only B / only Bv2 | McNemar p |
+|---|---|---|---|---|
+| test, 125 tasks | 89 | 89 | 8 / 8 | 1.0 |
+| variant (renamed fixture), 99 tasks | 58 | 71 | 7 / 20 | 0.019 |
+| unnamed, 30 tasks | 4 | 17 | 1 / 14 | 0.001 |
+
+Without the flag checker (one shot): A 86 vs Av2 88 on test, 57 vs 71 on variant.
+
+Reading it:
+
+- **No regression on the test set**, and no measurable gain there either. Each model solves 8 tasks
+  the other doesn't. So the harder data did not fix the semantic failures; at n=125 a few tasks either
+  way is noise.
+- **The variant gain is mostly the listing.** The variant fixture's renamed directories (`logfiles`,
+  `manuals`) are now visible in the prompt. That is the point of v2, but it also means that number no
+  longer tests "conventional names vs not" in the way phase 1's did.
+- **Unnamed paths: 4 → 17 of 30.** v2's 13 failures: wrong file sets (`wc -l docs/*.md` skips
+  `guide.TXT`), plausible slips (`backups/` for `backup/`, the wrong rotated log), the same rounding
+  call as m08, and a few semantic misses.
+- **Correction:** task u04 originally used `num` mode, and the scorer cannot read `252K`, so even the
+  verbatim reference failed. It was switched to `set` mode after the first v2 run, and both runs were
+  rescored. Before the fix, Bv2 was 16/30. v1's answer fails either way.
+- **Cost:** in nl2cmd, warm requests in a small directory take 0.31 s p50 against 0.28 s for v1, and
+  0.59 s in a 500-entry directory, where the listing changes with the request and the prompt cache misses.
+
+Limits of this phase: one fixture family again (renames and distractors are synthetic diversity, not
+real directories). The unnamed set has 30 tasks, written by the same author. The listing shows only two
+levels, and when the listing has no match the model sometimes falls back on fixture names
+(`data/users.csv`).
+
 ## Reproduce
 
 ```
@@ -357,6 +415,16 @@ python -m sab.train heavy/base-coder heavy/data/sft_checker.jsonl heavy/ckpt/che
 python -m sab.export heavy/base-coder heavy/ckpt/planner-coder planner     # merge -> GGUF q8_0 -> ollama
 python -m sab.arms data/tasks.jsonl heavy/runs/test_gpu.jsonl --arms A0,A,B,C,R,Bq4
 python -m sab.rescore heavy/runs/test_gpu.jsonl && python -m sab.analyze heavy/runs/test_gpu.jsonl
+# phase 2
+python -m sab.tasks_unnamed data/tasks_unnamed.jsonl && python -m sab.validate_tasks data/tasks_unnamed.jsonl
+python -m sab.datagen2 data/tasks.jsonl
+python -m sab.filter2 data/tasks.jsonl data/tasks_variant.jsonl data/tasks_unnamed.jsonl
+python -m sab.build_sft2 heavy/data/sft_planner2.jsonl
+python -m sab.train heavy/base-coder heavy/data/sft_planner2.jsonl heavy/ckpt/planner2-coder --maxlen 640
+python -m sab.export heavy/base-coder heavy/ckpt/planner2-coder planner2
+python -m sab.arms data/tasks.jsonl heavy/runs/test_v2.jsonl --arms Av2,Bv2
+python -m sab.arms data/tasks_variant.jsonl heavy/runs/variant_v2.jsonl --arms Av2,Bv2 --variant 1
+python -m sab.arms data/tasks_unnamed.jsonl heavy/runs/unnamed_v2.jsonl --arms Av2,Bv2 --split unnamed
 ```
 
 Code and small data are in this repo. Weights, checkpoints, the generated raw data and the run
