@@ -1,0 +1,403 @@
+{
+ "stats": {
+  "raw": 1344,
+  "no_majority": 42,
+  "agree_3_of_3": 789,
+  "agree_2_of_3": 158,
+  "dup": 296,
+  "exec_fail_or_empty": 58,
+  "flagcheck_reject": 1,
+  "after_exec_and_majority": 947,
+  "leak_dropped": 36,
+  "final": 911,
+  "final_hard:du": 59,
+  "final_hard:find": 58,
+  "final_hard:git": 32,
+  "final_hard:grep": 56,
+  "final_hard:journalctl": 47,
+  "final_hard:pacman": 54,
+  "final_hard:rsync": 71,
+  "final_hard:sed": 61,
+  "final_hard:systemctl": 52,
+  "final_hard:tar": 61,
+  "final_hard:text": 45,
+  "final_hard:xargs": 66,
+  "final_unnamed:du": 29,
+  "final_unnamed:find": 29,
+  "final_unnamed:git": 15,
+  "final_unnamed:grep": 25,
+  "final_unnamed:rsync": 37,
+  "final_unnamed:sed": 29,
+  "final_unnamed:tar": 29,
+  "final_unnamed:text": 24,
+  "final_unnamed:xargs": 32
+ },
+ "leaked": [
+  {
+   "request": "Count how many regular files are under src, recursively. Just the number.",
+   "command": "find src -type f | wc -l",
+   "tool": "find",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "f11"
+  },
+  {
+   "request": "Find the empty directories under tmp and photos and list them.",
+   "command": "find tmp photos -type d -empty",
+   "tool": "find",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "cos=0.901",
+   "held": "f15",
+   "held_request": "Remove the empty directories under photos and tmp."
+  },
+  {
+   "request": "How many commits are reachable from HEAD in repo? Print just the number.",
+   "command": "git -C repo rev-list --count HEAD",
+   "tool": "git",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q07"
+  },
+  {
+   "request": "List only the names of files changed in the latest commit of repo, with no diff and no commit message.",
+   "command": "git -C repo show --name-only --format= HEAD",
+   "tool": "git",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q10"
+  },
+  {
+   "request": "Show the unstaged changes in repo's working tree as a diff against the index.",
+   "command": "git -C repo diff",
+   "tool": "git",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q06"
+  },
+  {
+   "request": "Show the status of repo in short format.",
+   "command": "git -C repo status --short",
+   "tool": "git",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q03"
+  },
+  {
+   "request": "What's the commit message of the most recent commit in repo? Just the subject line.",
+   "command": "git -C repo log -1 --format=%s",
+   "tool": "git",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q07"
+  },
+  {
+   "request": "Search the gzip-compressed logs/app.log.2.gz for lines with 'ERROR' without extracting the file to disk.",
+   "command": "zgrep ERROR logs/app.log.2.gz",
+   "tool": "grep",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "g12"
+  },
+  {
+   "request": "show lines in config/app.conf that are not comments and not blank",
+   "command": "grep -vE '^(#|[[:space:]]*$)' config/app.conf",
+   "tool": "grep",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "cos=0.953",
+   "held": "g05",
+   "held_request": "Show the lines of config/app.conf that are neither comments nor empty."
+  },
+  {
+   "request": "Show entries from the previous boot only, not the current one.",
+   "command": "journalctl -b -1 --no-pager",
+   "tool": "journalctl",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "j02"
+  },
+  {
+   "request": "Show only errors and anything more severe, not warnings, from the current boot.",
+   "command": "journalctl -b -p err --no-pager",
+   "tool": "journalctl",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "j02"
+  },
+  {
+   "request": "How many packages are installed in total? Print just the number.",
+   "command": "pacman -Q | wc -l",
+   "tool": "pacman",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "p06"
+  },
+  {
+   "request": "Print just the names of orphaned packages (dependencies nothing requires anymore), no versions.",
+   "command": "pacman -Qdtq",
+   "tool": "pacman",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "p02"
+  },
+  {
+   "request": "Search installed packages for names or descriptions containing 'python', case-insensitively, showing the results with descriptions.",
+   "command": "pacman -Qs python",
+   "tool": "pacman",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "p08"
+  },
+  {
+   "request": "Show what rsync would copy from docs to dest without changing anything, as a dry run with itemized changes.",
+   "command": "rsync -avn --itemize-changes docs/ dest/",
+   "tool": "rsync",
+   "kind": "hard",
+   "agree": 2,
+   "first_agreed": true,
+   "reason": "cos=0.916",
+   "held": "r05",
+   "held_request": "Do a verbose dry run showing which files rsync would copy from docs/ to dest/, without changing anything."
+  },
+  {
+   "request": "Print data/users.csv without its header line, but don't modify the file.",
+   "command": "sed '1d' data/users.csv",
+   "tool": "sed",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "s05"
+  },
+  {
+   "request": "Show me the users file without its header line",
+   "command": "sed 1d data/users.csv",
+   "tool": "sed",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "s05"
+  },
+  {
+   "request": "List installed unit files whose state is enabled, services only.",
+   "command": "systemctl list-unit-files --type=service --state=enabled --no-pager",
+   "tool": "systemctl",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "c03"
+  },
+  {
+   "request": "Show the full untruncated unit names of all running services, no pager.",
+   "command": "systemctl list-units --type=service --state=running --full --no-pager",
+   "tool": "systemctl",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "c05"
+  },
+  {
+   "request": "Extract backup/project.tar.gz into the existing dest directory, not into the current directory.",
+   "command": "tar xzf backup/project.tar.gz -C dest",
+   "tool": "tar",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "a02"
+  },
+  {
+   "request": "Make an xz-compressed archive of the docs directory named docs.tar.xz.",
+   "command": "tar cJf docs.tar.xz docs",
+   "tool": "tar",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "cos=0.912",
+   "held": "a03",
+   "held_request": "Create a gzip-compressed archive named docs.tar.gz containing the docs directory."
+  },
+  {
+   "request": "List backup/etc.tar with sizes and permissions, long format.",
+   "command": "tar tvf backup/etc.tar",
+   "tool": "tar",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "a06"
+  },
+  {
+   "request": "How many distinct cities are in data/users.csv?",
+   "command": "tail -n +2 data/users.csv | cut -d, -f3 | sort -u | wc -l",
+   "tool": "text",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "m06"
+  },
+  {
+   "request": "Replace 'localhost' with '127.0.0.1' in place in a copy of config/app.conf at dest/app.conf, using xargs and sed -i.",
+   "command": "cp config/app.conf dest/app.conf && echo dest/app.conf | xargs sed -i 's/localhost/127.0.0.1/'",
+   "tool": "xargs",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "cos=0.928",
+   "held": "s02",
+   "held_request": "Replace 'localhost' with '127.0.0.1' in config/app.conf, editing the file in place."
+  },
+  {
+   "request": "Delete every .tmp file under tmp, even if names have odd characters.",
+   "command": "find tmp -name '*.tmp' -print0 | xargs -0 rm -f",
+   "tool": "xargs",
+   "kind": "hard",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "f09"
+  },
+  {
+   "request": "What's the combined size of my pictures, human readable?",
+   "command": "du -sh photos",
+   "tool": "du",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "u04"
+  },
+  {
+   "request": "Delete the temporary files in the scratch area.",
+   "command": "find tmp -name '*.tmp' -delete",
+   "tool": "find",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "u12"
+  },
+  {
+   "request": "Show the JPEG pictures, ignoring upper or lower case in the extension.",
+   "command": "find photos -iname '*.jpg'",
+   "tool": "find",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "f08v"
+  },
+  {
+   "request": "Find text files in the docs, whatever the case of the extension.",
+   "command": "find docs -iname '*.txt'",
+   "tool": "find",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "f04"
+  },
+  {
+   "request": "List every branch in the git project.",
+   "command": "git -C repo branch",
+   "tool": "git",
+   "kind": "unnamed",
+   "agree": 2,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "q02"
+  },
+  {
+   "request": "List all tags in the git project.",
+   "command": "git -C repo tag",
+   "tool": "git",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "u27"
+  },
+  {
+   "request": "Copy my pictures into the dest folder with rsync, keeping everything as is.",
+   "command": "rsync -a photos/ dest/",
+   "tool": "rsync",
+   "kind": "unnamed",
+   "agree": 2,
+   "first_agreed": false,
+   "reason": "command==held-out ref",
+   "held": "r08"
+  },
+  {
+   "request": "In the app config, turn debug on to false directly in the file.",
+   "command": "sed -i 's/^debug=true/debug=false/' config/app.conf",
+   "tool": "sed",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "cos=0.924",
+   "held": "u16",
+   "held_request": "In the app config, switch debug from true to false, editing the file in place."
+  },
+  {
+   "request": "Make an xz-compressed archive of my config files named config.tar.xz.",
+   "command": "tar cJf config.tar.xz config",
+   "tool": "tar",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "a09"
+  },
+  {
+   "request": "Print just the names from the user spreadsheet, without the header.",
+   "command": "tail -n +2 data/users.csv | cut -d, -f2",
+   "tool": "text",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "u06"
+  },
+  {
+   "request": "Print the average score from the user spreadsheet.",
+   "command": "awk -F, 'NR>1 {s+=$4; n++} END {print s/n}' data/users.csv",
+   "tool": "text",
+   "kind": "unnamed",
+   "agree": 3,
+   "first_agreed": true,
+   "reason": "command==held-out ref",
+   "held": "m08"
+  }
+ ]
+}

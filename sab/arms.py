@@ -16,12 +16,13 @@ import urllib.request
 from collections import Counter
 
 from . import flagcheck as F
-from .prompts import CHECKER_SYS, PLANNER_SYS, chatml, checker_prompt, clean_command, parse_checker, planner_prompt
+from .prompts import CHECKER_SYS, PLANNER_SYS, chatml, checker_prompt, clean_command, parse_checker, planner_prompt, planner_prompt_v2
+VARIANT = 0
 from .score import Scorer
 
 OLLAMA = "http://" + os.environ.get("OLLAMA_HOST", "127.0.0.1:11435")
-MODELS = dict(base="sab-coder-base", planner="sab-planner", checker="sab-checker", ref="qwen3:4b-instruct-2507-q8_0", planner_q4="sab-planner-q4")
-QUANT = dict(A0="q8_0", A="q8_0", B="q8_0", C="q8_0", R="q8_0", Bq4="q4_K_M", B2="q8_0")
+MODELS = dict(base="sab-coder-base", planner="sab-planner", planner2=os.environ.get("SAB_PLANNER2", "sab-planner2"), checker="sab-checker", ref="qwen3:4b-instruct-2507-q8_0", planner_q4="sab-planner-q4")
+QUANT = dict(A0="q8_0", A="q8_0", B="q8_0", C="q8_0", R="q8_0", Bq4="q4_K_M", B2="q8_0", Av2="q8_0", Bv2="q8_0")
 MAX_ATTEMPTS = 3
 TOOL_WORDS = ["find", "tar", "grep", "zgrep", "sed", "du", "sort", "xargs", "rsync", "git", "journalctl", "systemctl",
               "pacman", "awk", "cut", "wc", "head", "tail", "uniq", "gzip"]
@@ -125,13 +126,20 @@ def run_arm(arm, task, ol: Ollama, S: Scorer | None, bm25: BM25 | None):
         out, _ = ol.gen(MODELS["ref"], chatml(PLANNER_SYS, user))
         calls += 1
         final = clean_command(out)
-    else:  # B, C, Bq4, B2
-        planner = MODELS["planner_q4" if arm == "Bq4" else "planner"]
+    else:  # B, C, Bq4, B2, Av2, Bv2
+        planner = MODELS["planner_q4" if arm == "Bq4" else "planner2" if arm.endswith("v2") else "planner"]
+        if arm.endswith("v2"):  # prompt v2: the fixture's own listing, cwd = home
+            from .ctx import fixture_entries
+            entries = fixture_entries(VARIANT)
+            def pp(r, prev=None, reason=None):
+                return planner_prompt_v2(r, "~", entries, prev, reason)
+        else:
+            pp = planner_prompt
         prev = reason = None
         drafts = []
-        for attempt in range(MAX_ATTEMPTS):
+        for attempt in range(1 if arm == "Av2" else MAX_ATTEMPTS):
             temp = 0.7 if (arm == "B2" and attempt > 0) else None
-            out, _ = ol.gen(planner, planner_prompt(req, prev, reason), temperature=temp)
+            out, _ = ol.gen(planner, pp(req, prev, reason), temperature=temp)
             calls += 1
             d = clean_command(out)
             rep = F.check(d) if d else None
@@ -147,7 +155,7 @@ def run_arm(arm, task, ol: Ollama, S: Scorer | None, bm25: BM25 | None):
                     if opts:
                         reason += f". Documented {tool} options that may fit: {opts}"
                 continue
-            if arm in ("B", "Bq4", "B2"):
+            if arm in ("B", "Bq4", "B2", "Bv2") or (arm == "Av2"):
                 final = d
                 break
             # arm C: semantic review by the checker model with man excerpts for the used options
@@ -208,6 +216,8 @@ def main():
     if a.ids:
         keep = set(a.ids.split(","))
         tasks = [t for t in tasks if t["id"] in keep]
+    global VARIANT
+    VARIANT = a.variant
     S = None if a.no_score else Scorer(variant=a.variant)
     ol = Ollama(cpu=a.cpu)
     bm25 = BM25()
@@ -217,7 +227,7 @@ def main():
     with open(a.out, "a") as f:
         for arm in a.arms.split(","):
             # warm-up: load the arm's models so load time is not counted as latency
-            for m in {"A0": ["base"], "A": ["planner"], "B": ["planner"], "C": ["planner", "checker"], "R": ["ref"], "Bq4": ["planner_q4"], "B2": ["planner"]}[arm]:
+            for m in {"A0": ["base"], "A": ["planner"], "B": ["planner"], "C": ["planner", "checker"], "R": ["ref"], "Bq4": ["planner_q4"], "B2": ["planner"], "Av2": ["planner2"], "Bv2": ["planner2"]}[arm]:
                 ol.gen(MODELS[m], chatml(PLANNER_SYS, "hi"))
             n_ok = 0
             for i, t in enumerate(tasks):
