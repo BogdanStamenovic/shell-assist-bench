@@ -1,0 +1,25 @@
+{
+ "sab-planner": {
+  "prefill_tok_s": 1084.9,
+  "gen_tok_s": 80.8,
+  "wall_s_median_64tok": 0.263,
+  "n": 20
+ },
+ "sab-planner-q4": {
+  "prefill_tok_s": 838.5,
+  "gen_tok_s": 110.0,
+  "wall_s_median_64tok": 0.167,
+  "n": 20
+ },
+ "qwen3:4b-instruct-2507-q8_0": {
+  "prefill_tok_s": 50.8,
+  "gen_tok_s": 10.1,
+  "wall_s_median_64tok": 9.03,
+  "n": 20
+ },
+ "q4_over_q8": {
+  "gen": 1.36,
+  "prefill": 0.77,
+  "wall": 1.57
+ }
+}
